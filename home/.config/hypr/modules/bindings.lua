@@ -9,7 +9,7 @@ function M.setup()
 	local edit = "geany"
 
     -- Core apps & session
-    hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+    hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
     local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
     -- closeWindowBind:set_enabled(false)
 
