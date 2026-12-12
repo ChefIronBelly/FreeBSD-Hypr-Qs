@@ -23,8 +23,6 @@ ShellRoot {
     readonly property color nord11: ui.c11
     readonly property color nord13: ui.c13
 
-
-
     // Active MPRIS Player (prefers currently playing, falls back to first registered)
     readonly property var activePlayer: {
         const list = Mpris.players.values
@@ -45,6 +43,7 @@ ShellRoot {
 
     property string weatherText: "..."
 
+    property int volumePercent: 0
     property string volumeText: "--%"
     property bool isMuted: false
 
@@ -113,19 +112,24 @@ ShellRoot {
     // 3. FreeBSD mixer(8) Volume & Mute Reader
     Process {
         id: mixerReadProc
-        command: ["/bin/sh", "-c", "printf '%s|%s\\n' \"$(mixer -o vol.volume)\" \"$(mixer -o vol.mute)\""]
+        command: ["/usr/sbin/mixer", "-o", "vol"]
         running: true
 
         stdout: SplitParser {
             onRead: data => {
-                const parts = data.trim().split("|")
-                if (parts.length === 2) {
-                    const volMatch = parts[0].match(/([0-9.]+)/)
-                    if (volMatch) {
-                        const pct = Math.round(parseFloat(volMatch[1]) * 100)
-                        root.volumeText = pct + "%"
+                const line = data.trim()
+                if (line.startsWith("vol.volume=")) {
+                    const match = line.match(/vol\.volume=([0-9]+(?:\.[0-9]+)?)/)
+                    if (match) {
+                        const pct = Math.round(parseFloat(match[1]) * 100)
+                        if (Number.isFinite(pct)) {
+                            root.volumePercent = Math.max(0, Math.min(100, pct))
+                            root.volumeText = root.volumePercent + "%"
+                        }
                     }
-                    root.isMuted = parts[1].endsWith("=1") || parts[1].endsWith("=on")
+                } else if (line.startsWith("vol.mute=")) {
+                    const val = line.split("=")[1]
+                    root.isMuted = (val === "1" || val === "on")
                 }
             }
         }
@@ -159,7 +163,8 @@ ShellRoot {
         onTriggered: weatherProc.running = true
     }
 
-property string clockText: ""
+    property string clockText: ""
+
     function updateClock() {
         root.clockText = Qt.formatDateTime(new Date(), "ddd MMM d  h:mm AP")
     }
@@ -212,7 +217,7 @@ property string clockText: ""
                 anchors.rightMargin: 10
                 spacing: 8
 
-// LEFT: Hyprland Named Workspaces (1-5: term, surf, edit, file, misc)
+                // LEFT: Hyprland Named Workspaces (1-5: term, surf, edit, file, misc)
                 Row {
                     Layout.alignment: Qt.AlignVCenter
                     spacing: 4
@@ -460,19 +465,18 @@ property string clockText: ""
                             spacing: 6
 
                             Text {
-                                text: root.isMuted ? "VOL MUTE" : "VOL"
-                                font.family: "JetBrainsMono Nerd Font"
-                                font.pixelSize: 11
-                                font.bold: true
-                                color: root.isMuted ? root.nord11 : root.nord8
-                            }
-
-                            Text {
-                                visible: !root.isMuted
-                                text: root.volumeText
+                                text: {
+                                    if (root.isMuted || root.volumePercent === 0)
+                                        return "\uf026"
+                                    if (root.volumePercent < 34)
+                                        return "\uf027"
+                                    if (root.volumePercent < 67)
+                                        return "\uf028"
+                                    return "\uf028"
+                                }
                                 font.family: "JetBrainsMono Nerd Font"
                                 font.pixelSize: 12
-                                color: root.nord6
+                                color: root.isMuted ? root.nord11 : root.nord8
                             }
                         }
 
@@ -508,7 +512,8 @@ property string clockText: ""
                             color: root.nord6
                         }
                     }
-                    						                    // UI Settings Toggle Pill
+
+                    // UI Settings Toggle Pill
                     Rectangle {
                         height: 22
                         width: uiBtnLabel.implicitWidth + 14
@@ -535,9 +540,6 @@ property string clockText: ""
                     }
                 }
             }
-
-
-
 
             // Album Art & Transport Popup anchored beneath mediaPill
             PopupWindow {
