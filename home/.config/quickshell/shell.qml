@@ -46,6 +46,24 @@ ShellRoot {
     property int volumePercent: 0
     property string volumeText: "--%"
     property bool isMuted: false
+    
+	property string osText: "--"
+
+    // 0. System OS & Release Reader (uname -sr)
+    Process {
+        id: unameProc
+        command: ["/usr/bin/uname", "-sr"]
+        running: true
+
+        stdout: SplitParser {
+            onRead: data => {
+                const trimmed = data.trim()
+                if (trimmed.length > 0) {
+                    root.osText = trimmed
+                }
+            }
+        }
+    }
 
     // 1. FreeBSD sysctl CPU & Memory Reader
     Process {
@@ -362,7 +380,25 @@ ShellRoot {
                             }
                         }
                     }
+					// OS & Release Pill (uname -sr)
+                    Rectangle {
+                        height: 22
+                        width: osLabel.implicitWidth + 16
+                        radius: 4
+                        color: root.nord1
+                        border.width: 1
+                        border.color: root.nord3
 
+                        Text {
+                            id: osLabel
+                            anchors.centerIn: parent
+                            text: root.osText
+                            font.family: "JetBrainsMono Nerd Font"
+                            font.pixelSize: 12
+                            color: root.nord6
+                        }
+                    }
+                    
                     // CPU Pill
                     Rectangle {
                         height: 22
