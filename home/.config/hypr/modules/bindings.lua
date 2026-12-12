@@ -22,6 +22,12 @@ function M.setup()
     hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(surf))
     hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(edit))
+    -- Cycle themes on the fly (writes .active_theme & triggers hyprctl reload)
+    hl.bind(mainMod .. "+ SHIFT + T", hl.dsp.exec_cmd(
+        "sh -c 'cur=$(cat ~/.config/hypr/.active_theme 2>/dev/null); " ..
+        "[ \"$cur\" = \"nord\" ] && next=mocha || next=nord; " ..
+        "printf \"%s\\n\" \"$next\" > ~/.config/hypr/.active_theme && hyprctl reload'"
+    ))
 
     -- Move focus with mainMod + arrow keys
     hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

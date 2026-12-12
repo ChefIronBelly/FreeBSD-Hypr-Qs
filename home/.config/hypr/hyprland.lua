@@ -8,7 +8,7 @@ local t = theme_mod.load()
 -- Load modular Hyprland configuration
 require("modules.monitors").setup()
 require("modules.env").setup()
--- require("modules.autostart").setup()
+require("modules.autostart").setup()
 require("modules.looknfeel").setup(t)
 require("modules.input").setup()
 require("modules.bindings").setup()
