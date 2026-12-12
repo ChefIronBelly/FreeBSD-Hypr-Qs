@@ -8,17 +8,17 @@ local t = theme_mod.load()
 -- Load modular Hyprland configuration
 require("modules.monitors").setup()
 require("modules.env").setup()
---require("modules.autostart").setup()
+require("modules.autostart").setup()
 require("modules.looknfeel").setup(t)
 require("modules.input").setup()
 require("modules.bindings").setup()
 require("modules.rules").setup()
 
-hl.on("hyprland.start", function () 
+--hl.on("hyprland.start", function () 
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
-  hl.exec_cmd("qs & mako & hyprpaper & hypridle")
-end)
+--  hl.exec_cmd("qs & mako & hyprpaper & hypridle")
+--end)
 
 -- Sync Foot theme.ini
 os.execute("mkdir -p " .. home .. "/.config/foot")
