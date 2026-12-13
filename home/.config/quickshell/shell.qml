@@ -23,6 +23,27 @@ ShellRoot {
     readonly property color nord11: ui.c11
     readonly property color nord13: ui.c13
 
+    function syncWallpaperToTheme(forceApply) {
+        if (!root.wallpaperThemes || root.wallpaperThemes.length === 0) return false
+        const target = (ui.activeTheme || "").toLowerCase()
+        if (!target) return false
+
+        const match = root.wallpaperThemes.find(t => t.toLowerCase() === target)
+        if (!match) return false
+
+        if (root.currentTheme !== match || forceApply) {
+            root.selectTheme(match)
+        }
+        return true
+    }
+
+    Connections {
+        target: ui
+        function onActiveThemeChanged() {
+            root.syncWallpaperToTheme(true)
+        }
+    }
+
     // Active MPRIS Player (prefers currently playing, falls back to first registered)
     readonly property var activePlayer: {
         const list = Mpris.players.values
@@ -46,8 +67,133 @@ ShellRoot {
     property int volumePercent: 0
     property string volumeText: "--%"
     property bool isMuted: false
-    
-	property string osText: "--"
+
+    property string osText: "--"
+
+    // Wallpaper State (~/Pictures/Wallpapers/<theme>/)
+    property var wallpaperMap: ({})      // { "themeName": ["/full/path/img.png", ...], ... }
+    property var wallpaperThemes: []     // ["all", "nord", ...]
+    property string currentTheme: "all"
+    property int wallpaperIndex: 0
+    property string currentWallpaper: ""
+
+    readonly property var currentThemeFiles: {
+        const list = root.wallpaperMap[root.currentTheme]
+        return list ? list : []
+    }
+
+    function scanWallpapers() {
+        root.wallpaperMap = ({})
+        wpScanProc.running = true
+    }
+
+    function applyWallpaperAt(idx) {
+        const files = root.currentThemeFiles
+        if (!files || files.length === 0) return
+        const count = files.length
+        const safeIdx = ((idx % count) + count) % count
+        root.wallpaperIndex = safeIdx
+        const filePath = files[safeIdx]
+        root.currentWallpaper = filePath
+
+        wpSetProc.command = [
+            "/bin/sh", "-c",
+            "wp=\"$1\"; " +
+            "for m in $(hyprctl monitors | awk '/^Monitor / {print $2}'); do " +
+            "  hyprctl hyprpaper wallpaper \"${m},${wp},cover\" >/dev/null 2>&1; " +
+            "done",
+            "sh", filePath
+        ]
+        wpSetProc.running = true
+    }
+
+    function randomWallpaper() {
+        const files = root.currentThemeFiles
+        if (!files || files.length === 0) return
+        if (files.length === 1) {
+            applyWallpaperAt(0)
+            return
+        }
+        let nextIdx = Math.floor(Math.random() * (files.length - 1))
+        if (nextIdx >= root.wallpaperIndex) {
+            nextIdx += 1
+        }
+        applyWallpaperAt(nextIdx)
+    }
+
+    function nextWallpaper() {
+        randomWallpaper()
+    }
+
+    function prevWallpaper() {
+        applyWallpaperAt(root.wallpaperIndex - 1)
+    }
+
+    function selectTheme(themeName) {
+        root.currentTheme = themeName
+        root.wallpaperIndex = -1
+        randomWallpaper()
+    }
+
+    // Scan ~/Pictures/Wallpapers and its theme subdirectories
+    Process {
+        id: wpScanProc
+        command: [
+            "/bin/sh", "-c",
+            "DIR=\"$HOME/Pictures/Wallpapers\"; " +
+            "[ -d \"$DIR\" ] || exit 0; " +
+            "find -L \"$DIR\" -maxdepth 2 -type f \\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \\) | sort | while IFS= read -r f; do " +
+            "  rel=\"${f#$DIR/}\"; " +
+            "  case \"$rel\" in " +
+            "    */*) theme=\"${rel%%/*}\" ;; " +
+            "    *)   theme=\"root\" ;; " +
+            "  esac; " +
+            "  printf '%s|%s\\n' \"$theme\" \"$f\"; " +
+            "done"
+        ]
+        running: true
+
+        stdout: SplitParser {
+            onRead: data => {
+                const line = data.trim()
+                const sep = line.indexOf("|")
+                if (sep <= 0) return
+                const theme = line.slice(0, sep)
+                const path = line.slice(sep + 1)
+
+                const map = Object.assign({}, root.wallpaperMap)
+                if (!map["all"]) map["all"] = []
+                map["all"] = map["all"].concat([path])
+
+                if (!map[theme]) map[theme] = []
+                map[theme] = map[theme].concat([path])
+
+                root.wallpaperMap = map
+            }
+        }
+
+        onExited: (exitCode, exitStatus) => {
+            const keys = Object.keys(root.wallpaperMap).filter(k => k !== "all").sort()
+            root.wallpaperThemes = (root.wallpaperMap["all"] && root.wallpaperMap["all"].length > 0)
+                ? ["all"].concat(keys)
+                : keys
+
+            // Prefer the subdirectory matching ui.activeTheme (e.g., nord, tokyoNight, gruvbox)
+            if (!root.syncWallpaperToTheme(true)) {
+                if (root.wallpaperThemes.length > 0 && !root.wallpaperMap[root.currentTheme]) {
+                    root.currentTheme = root.wallpaperThemes[0]
+                }
+                if (root.currentThemeFiles.length > 0 && root.currentWallpaper === "") {
+                    root.wallpaperIndex = -1
+                    root.randomWallpaper()
+                }
+            }
+        }
+    }
+
+    Process {
+        id: wpSetProc
+    }
 
     // 0. System OS & Release Reader (uname -sr)
     Process {
@@ -79,7 +225,6 @@ ShellRoot {
                 const parts = data.trim().split("|")
                 if (parts.length !== 2) return
 
-                // Parse kern.cp_time: user nice system interrupt idle
                 const cpu = parts[0].trim().split(/\s+/).map(Number)
                 if (cpu.length >= 5) {
                     const idle = cpu[4]
@@ -93,7 +238,6 @@ ShellRoot {
                     root.prevCpuIdle = idle
                 }
 
-                // Parse VM page stats: pagesize total free inactive laundry
                 const vm = parts[1].trim().split(/\s+/).map(Number)
                 if (vm.length >= 5 && vm[1] > 0) {
                     const pageSize = vm[0]
@@ -175,7 +319,7 @@ ShellRoot {
     }
 
     Timer {
-        interval: 900000 // 15 minutes
+        interval: 900000
         running: true
         repeat: true
         onTriggered: weatherProc.running = true
@@ -205,6 +349,8 @@ ShellRoot {
             screen: modelData
 
             property bool mediaPinned: false
+            property bool wpMenuOpen: false
+
             readonly property bool showMediaPopup: root.activePlayer !== null
                 && (mediaPillHover.containsMouse || popupHover.containsMouse || mediaPinned)
 
@@ -309,12 +455,12 @@ ShellRoot {
                     color: root.nord4
                 }
 
-                // RIGHT: MPRIS Media | CPU | RAM | Weather | Volume | Clock
+                // RIGHT: MPRIS | OS | CPU | RAM | Weather | Wallpaper | Volume | Clock | UI
                 Row {
                     Layout.alignment: Qt.AlignVCenter
                     spacing: 6
 
-                    // MPRIS Now-Playing Pill (Left-click = Play/Pause, Right-click = Pin Popup, Scroll = Prev/Next)
+                    // MPRIS Now-Playing Pill
                     Rectangle {
                         id: mediaPill
                         visible: root.activePlayer !== null
@@ -380,7 +526,8 @@ ShellRoot {
                             }
                         }
                     }
-					// OS & Release Pill (uname -sr)
+
+                    // OS & Release Pill (uname -sr)
                     Rectangle {
                         height: 22
                         width: osLabel.implicitWidth + 16
@@ -398,7 +545,7 @@ ShellRoot {
                             color: root.nord6
                         }
                     }
-                    
+
                     // CPU Pill
                     Rectangle {
                         height: 22
@@ -486,6 +633,59 @@ ShellRoot {
                         }
                     }
 
+                    // Wallpaper Pill (Left-click = Random, Wheel = Random/Prev, Right-click = Theme Subdir Menu)
+                    Rectangle {
+                        id: wpPill
+                        height: 22
+                        width: wpRow.implicitWidth + 16
+                        radius: 4
+                        color: barWindow.wpMenuOpen ? root.nord2 : root.nord1
+                        border.width: 1
+                        border.color: barWindow.wpMenuOpen ? root.nord8 : root.nord3
+
+                        Row {
+                            id: wpRow
+                            anchors.centerIn: parent
+                            spacing: 6
+
+                            Text {
+                                text: "\uf03e"
+                                font.family: "JetBrainsMono Nerd Font"
+                                font.pixelSize: 12
+                                color: root.nord8
+                            }
+
+                            Text {
+                                text: root.currentTheme
+                                font.family: "JetBrainsMono Nerd Font"
+                                font.pixelSize: 12
+                                color: root.nord6
+                            }
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            cursorShape: Qt.PointingHandCursor
+
+                            onClicked: mouse => {
+                                if (mouse.button === Qt.LeftButton) {
+                                    root.nextWallpaper()
+                                } else if (mouse.button === Qt.RightButton) {
+                                    barWindow.wpMenuOpen = !barWindow.wpMenuOpen
+                                }
+                            }
+
+                            onWheel: wheel => {
+                                if (wheel.angleDelta.y > 0) {
+                                    root.nextWallpaper()
+                                } else if (wheel.angleDelta.y < 0) {
+                                    root.prevWallpaper()
+                                }
+                            }
+                        }
+                    }
+
                     // Interactive Volume Pill (Click = Mute, Scroll = +/-5%)
                     Rectangle {
                         height: 22
@@ -506,8 +706,6 @@ ShellRoot {
                                         return "\uf026"
                                     if (root.volumePercent < 34)
                                         return "\uf027"
-                                    if (root.volumePercent < 67)
-                                        return "\uf028"
                                     return "\uf028"
                                 }
                                 font.family: "JetBrainsMono Nerd Font"
@@ -577,6 +775,136 @@ ShellRoot {
                 }
             }
 
+            // Wallpaper Theme Subdirectory Selector Popup
+            PopupWindow {
+                id: wpPopup
+                anchor.window: barWindow
+                anchor.rect.x: wpPill.mapToItem(null, 0, 0).x
+                anchor.rect.y: barWindow.height + 6
+                anchor.rect.width: wpPill.width
+                anchor.rect.height: 1
+
+                visible: barWindow.wpMenuOpen
+                implicitWidth: 210
+                implicitHeight: wpCol.implicitHeight + 16
+                color: "transparent"
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 6
+                    color: root.nord0
+                    border.width: 2
+                    border.color: root.nord8
+
+                    ColumnLayout {
+                        id: wpCol
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        spacing: 4
+
+                        RowLayout {
+                            Layout.fillWidth: true
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: "WALLPAPER THEME"
+                                font.family: "JetBrainsMono Nerd Font"
+                                font.pixelSize: 10
+                                font.bold: true
+                                color: root.nord8
+                            }
+
+                            // Rescan directory button
+                            Rectangle {
+                                width: 20
+                                height: 18
+                                radius: 4
+                                color: rescanMouse.containsMouse ? root.nord2 : root.nord1
+                                border.width: 1
+                                border.color: root.nord3
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "\uf021"
+                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.pixelSize: 10
+                                    color: root.nord6
+                                }
+
+                                MouseArea {
+                                    id: rescanMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: root.scanWallpapers()
+                                }
+                            }
+                        }
+
+                        Repeater {
+                            model: root.wallpaperThemes
+
+                            Rectangle {
+                                required property string modelData
+                                readonly property bool isSelected: root.currentTheme === modelData
+                                readonly property int itemCount: root.wallpaperMap[modelData] ? root.wallpaperMap[modelData].length : 0
+
+                                Layout.fillWidth: true
+                                height: 24
+                                radius: 4
+                                color: isSelected ? root.nord8 : (themeItemMouse.containsMouse ? root.nord2 : root.nord1)
+                                border.width: 1
+                                border.color: isSelected ? root.nord8 : root.nord3
+
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 8
+                                    anchors.rightMargin: 8
+
+                                    Text {
+                                        Layout.fillWidth: true
+                                        text: modelData
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 11
+                                        font.bold: isSelected
+                                        color: isSelected ? root.nord0 : root.nord6
+                                        elide: Text.ElideRight
+                                    }
+
+                                    Text {
+                                        text: itemCount
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 10
+                                        color: isSelected ? root.nord0 : root.nord4
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: themeItemMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        root.selectTheme(modelData)
+                                        barWindow.wpMenuOpen = false
+                                    }
+                                }
+                            }
+                        }
+
+                        Text {
+                            visible: root.wallpaperThemes.length === 0
+                            Layout.fillWidth: true
+                            text: "No images in ~/Pictures/Wallpapers"
+                            font.family: "JetBrainsMono Nerd Font"
+                            font.pixelSize: 10
+                            color: root.nord4
+                            wrapMode: Text.WordWrap
+                        }
+                    }
+                }
+            }
+
             // Album Art & Transport Popup anchored beneath mediaPill
             PopupWindow {
                 id: mediaPopup
@@ -609,7 +937,6 @@ ShellRoot {
                         anchors.margins: 10
                         spacing: 10
 
-                        // Cover Art Square with Fallback
                         Rectangle {
                             Layout.preferredWidth: 84
                             Layout.preferredHeight: 84
@@ -637,7 +964,6 @@ ShellRoot {
                             }
                         }
 
-                        // Metadata & Transport Controls
                         ColumnLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -676,7 +1002,6 @@ ShellRoot {
 
                             Item { Layout.fillHeight: true }
 
-                            // Transport Row: Prev | Play/Pause | Next
                             Row {
                                 spacing: 8
 

@@ -1,9 +1,9 @@
 {
     "activeTheme": "nord",
-    "barHeight": 30,
+    "barHeight": 34,
     "barMargin": 8,
-    "barMode": "fit",
-    "cornerRadius": 0,
+    "barMode": "full",
+    "cornerRadius": 6,
     "widgetBorder": false,
     "widgetFill": true
 }

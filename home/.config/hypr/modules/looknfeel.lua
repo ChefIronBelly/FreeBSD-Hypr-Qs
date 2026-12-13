@@ -11,10 +11,13 @@ end
 
 function M.setup(t)
     t = t or {}
-    local accent = t.accent or "88C0D0"
-    local accent_alt = t.accent_alt or "81A1C1"
-    local overlay = t.overlay or "4C566A"
-    local bg = t.bg or "2E3440"
+    local ok, theme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/theme_colors.lua")
+    theme = (ok and type(theme) == "table") and theme or {}
+
+    local accent = theme.accent or t.accent or "88C0D0"
+    local accent_alt = t.accent_alt or theme.accent_alt or "81A1C1"
+    local overlay = t.overlay or theme.overlay or "4C566A"
+    local bg = t.bg or theme.bg or "2E3440"
 
     hl.config({
         general = {
