@@ -9,6 +9,16 @@ function M.setup()
         opacity = "0.94 0.90",
     })
 
+hl.window_rule({
+        name = "daemonarchy-screensaver",
+        match = {
+            class = "^(DaemonarchyScreensaver)$",
+        },
+        fullscreen_state = "1 1",
+        no_anim = true,
+        opacity = "1.0 1.0",
+    })
+
     hl.layer_rule({
         name = "quickshell-blur",
         match = {

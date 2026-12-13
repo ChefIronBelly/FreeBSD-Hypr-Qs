@@ -13,3 +13,4 @@ export MOZ_ENABLE_WAYLAND=1
 export SDL_VIDEODRIVER=wayland
 
 exec dbus-run-session ck-launch-session start-hyprland
+#exec ck-launch-session dbus-launch --exit-with-session start-hyprland
