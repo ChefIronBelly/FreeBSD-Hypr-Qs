@@ -44,7 +44,7 @@ docbook-xml-5.0_3              DocBook XML DTD
 docbook-xsl-1.79.1_1,1         XSL DocBook stylesheets
 dotconf-1.4.1_1                Simple, powerful configuration-file parser
 double-conversion-3.4.0        Binary-decimal and decimal-binary routines for IEEE doubles
-drm-66-kmod-6.6.25.1600032_13  Direct Rendering Manager (DRM) GPU drivers
+drm-612-kmod-6.12.110.1600032_4 Direct Rendering Manager (DRM) GPU drivers
 duktape-lib-2.7.0_1            Embeddable Javascript engine (shared lib)
 ebur128-0.1.11                 Library implementing the EBU R128 loudness standard
 espeak-ng-1.52.0_2             Software speech synthesizer
