@@ -14,7 +14,7 @@ hl.window_rule({
         match = {
             class = "^(DaemonarchyScreensaver)$",
         },
-        fullscreen_state = "1 1",
+        fullscreen = 1,
         no_anim = true,
         opacity = "1.0 1.0",
     })

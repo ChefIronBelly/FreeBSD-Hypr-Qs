@@ -12,7 +12,7 @@ TTE="/home/chef/.local/bin/tte"
 date +%s > "$STAMPFILE"
 
 foot --app-id=DaemonarchyScreensaver --fullscreen \
-  -o font="monospace:size=16" \
+  -o main.font="monospace:size=16" \
   -e sh -c '
     ORIG_STTY=$(stty -g)
     tput civis
@@ -25,7 +25,7 @@ foot --app-id=DaemonarchyScreensaver --fullscreen \
     trap cleanup INT TERM EXIT
     stty -icanon -echo min 0 time 1
 
-    sleep 0.15
+    sleep 0.2
 
     while true; do
       "$1" -i "$2" --canvas-width 0 --canvas-height 0 --anchor-text c --random-effect --no-eol &
@@ -41,4 +41,11 @@ foot --app-id=DaemonarchyScreensaver --fullscreen \
   ' sh "$TTE" "$LOGO" &
 
 echo $! > "$PIDFILE"
+
+sleep 0.15
+FS_STATE=$(hyprctl clients | awk '/class: DaemonarchyScreensaver/{f=1} f && /fullscreen:/{print $2; exit}')
+if [ "$FS_STATE" != "1" ]; then
+  hyprctl dispatch '"fullscreen", "1"' >/dev/null 2>&1
+fi
+
 wait
