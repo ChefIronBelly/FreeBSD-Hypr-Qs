@@ -63,12 +63,15 @@ ShellRoot {
     property int memPercent: 0
 
     property string weatherText: "..."
+    property string weatherDetails: ""
+    property var forecastDays: []
 
     property int volumePercent: 0
     property string volumeText: "--%"
     property bool isMuted: false
 
     property string osText: "--"
+    property string uptimeText: "up --"
 
     // Wallpaper State (~/Pictures/Wallpapers/<theme>/)
     property var wallpaperMap: ({})      // { "themeName": ["/full/path/img.png", ...], ... }
@@ -80,6 +83,18 @@ ShellRoot {
     readonly property var currentThemeFiles: {
         const list = root.wallpaperMap[root.currentTheme]
         return list ? list : []
+    }
+
+    function weatherIconForDesc(desc) {
+        const d = (desc || "").toLowerCase()
+        if (d.includes("thunder")) return "⛈"
+        if (d.includes("snow") || d.includes("blizzard") || d.includes("sleet") || d.includes("ice")) return "❄"
+        if (d.includes("rain") || d.includes("drizzle") || d.includes("shower")) return "🌧"
+        if (d.includes("fog") || d.includes("mist") || d.includes("haze")) return "🌫"
+        if (d.includes("overcast")) return "☁"
+        if (d.includes("partly") || d.includes("cloud")) return "⛅"
+        if (d.includes("clear") || d.includes("sunny")) return "☀"
+        return "🌡"
     }
 
     function scanWallpapers() {
@@ -211,6 +226,21 @@ ShellRoot {
         }
     }
 
+    // 0b. System Uptime Reader (refreshed when calendar opens)
+    Process {
+        id: uptimeProc
+        command: ["/bin/sh", "-c", "uptime | sed 's/.*up \\([^,]*\\).*/up \\1/'"]
+
+        stdout: SplitParser {
+            onRead: data => {
+                const trimmed = data.trim()
+                if (trimmed.length > 0) {
+                    root.uptimeText = trimmed
+                }
+            }
+        }
+    }
+
     // 1. FreeBSD sysctl CPU & Memory Reader
     Process {
         id: sysctlProc
@@ -252,20 +282,68 @@ ShellRoot {
         }
     }
 
-    // 2. wttr.in Weather Reader (Fahrenheit, one-line condition + temp)
+    // 2. wttr.in JSON Reader (Current + 3-Day Forecast for Pontiac, MI)
     Process {
         id: weatherProc
         command: [
             "/bin/sh", "-c",
-            "curl -sf --max-time 5 'https://wttr.in/Pontiac,MI?format=%c+%t&u' | tr -s ' '"
+            "curl -sf --max-time 8 'https://wttr.in/Pontiac,MI?format=j1' | tr -d '\\n'"
         ]
         running: true
 
         stdout: SplitParser {
             onRead: data => {
-                const trimmed = data.trim()
-                if (trimmed.length > 0 && !trimmed.startsWith("Unknown")) {
-                    root.weatherText = trimmed
+                const raw = data.trim()
+                if (!raw.startsWith("{")) return
+                try {
+                    const obj = JSON.parse(raw)
+                    const cur = obj.current_condition && obj.current_condition[0]
+                    if (cur) {
+                        const desc = (cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value) || ""
+                        const tempF = cur.temp_F || "--"
+                        const feelsF = cur.FeelsLikeF || tempF
+                        const humidity = cur.humidity || "--"
+                        const windMph = cur.windspeedMiles || "--"
+                        const icon = root.weatherIconForDesc(desc)
+
+                        root.weatherText = icon + " +" + tempF + "°F"
+                        root.weatherDetails = desc + " • Feels " + feelsF + "°F • Humidity " + humidity + "% • Wind " + windMph + " mph"
+                    }
+
+                    if (Array.isArray(obj.weather)) {
+                        const days = []
+                        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+                        for (let i = 0; i < Math.min(3, obj.weather.length); i++) {
+                            const w = obj.weather[i]
+                            const slots = w.hourly || []
+                            const mid = slots[Math.min(4, Math.floor(slots.length / 2))] || {}
+                            const wDesc = (mid.weatherDesc && mid.weatherDesc[0] && mid.weatherDesc[0].value) || ""
+                            const chanceRain = mid.chanceofrain || "0"
+
+                            let label = w.date
+                            if (i === 0) {
+                                label = "Today"
+                            } else if (w.date) {
+                                const parts = w.date.split("-").map(Number)
+                                if (parts.length === 3) {
+                                    const dt = new Date(parts[0], parts[1] - 1, parts[2])
+                                    label = dayNames[dt.getDay()] + " " + parts[1] + "/" + parts[2]
+                                }
+                            }
+
+                            days.push({
+                                label: label,
+                                icon: root.weatherIconForDesc(wDesc),
+                                desc: wDesc,
+                                highF: w.maxtempF || "--",
+                                lowF: w.mintempF || "--",
+                                rain: chanceRain + "%"
+                            })
+                        }
+                        root.forecastDays = days
+                    }
+                } catch (e) {
+                    // Keep previous valid weather state on transient network/parse error
                 }
             }
         }
@@ -350,6 +428,8 @@ ShellRoot {
 
             property bool mediaPinned: false
             property bool wpMenuOpen: false
+            property bool calendarOpen: false
+            property bool weatherMenuOpen: false
 
             readonly property bool showMediaPopup: root.activePlayer !== null
                 && (mediaPillHover.containsMouse || popupHover.containsMouse || mediaPinned)
@@ -443,19 +523,12 @@ ShellRoot {
                     }
                 }
 
-                // CENTER: Active Window Title
-                Text {
+                // Spacer pushing right pills to the right edge while clockPill stays dead-center
+                Item {
                     Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignVCenter
-                    horizontalAlignment: Text.AlignHCenter
-                    elide: Text.ElideRight
-                    text: Hyprland.activeToplevel?.title ?? "FreeBSD"
-                    font.family: "JetBrainsMono Nerd Font"
-                    font.pixelSize: 12
-                    color: root.nord4
                 }
 
-                // RIGHT: MPRIS | OS | CPU | RAM | Weather | Wallpaper | Volume | Clock | UI
+                // RIGHT: MPRIS | OS | CPU | RAM | Weather | Wallpaper | Volume | UI
                 Row {
                     Layout.alignment: Qt.AlignVCenter
                     spacing: 6
@@ -608,14 +681,15 @@ ShellRoot {
                         }
                     }
 
-                    // Weather Pill (Click to force refresh)
+                    // Weather Pill (Left-click = 3-Day Forecast Popup, Right-click = Force Refresh)
                     Rectangle {
+                        id: weatherPill
                         height: 22
                         width: weatherLabel.implicitWidth + 16
                         radius: 4
-                        color: root.nord1
+                        color: barWindow.weatherMenuOpen || weatherMouse.containsMouse ? root.nord2 : root.nord1
                         border.width: 1
-                        border.color: root.nord3
+                        border.color: barWindow.weatherMenuOpen ? root.nord8 : root.nord3
 
                         Text {
                             id: weatherLabel
@@ -627,9 +701,18 @@ ShellRoot {
                         }
 
                         MouseArea {
+                            id: weatherMouse
                             anchors.fill: parent
+                            hoverEnabled: true
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: weatherProc.running = true
+                            onClicked: mouse => {
+                                if (mouse.button === Qt.LeftButton) {
+                                    barWindow.weatherMenuOpen = !barWindow.weatherMenuOpen
+                                } else if (mouse.button === Qt.RightButton) {
+                                    weatherProc.running = true
+                                }
+                            }
                         }
                     }
 
@@ -728,25 +811,6 @@ ShellRoot {
                         }
                     }
 
-                    // Date & Time Pill
-                    Rectangle {
-                        height: 22
-                        width: clockLabel.implicitWidth + 16
-                        radius: 4
-                        color: root.nord1
-                        border.width: 1
-                        border.color: root.nord3
-
-                        Text {
-                            id: clockLabel
-                            anchors.centerIn: parent
-                            text: root.clockText
-                            font.family: "JetBrainsMono Nerd Font"
-                            font.pixelSize: 12
-                            color: root.nord6
-                        }
-                    }
-
                     // UI Settings Toggle Pill
                     Rectangle {
                         height: 22
@@ -770,6 +834,481 @@ ShellRoot {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
                             onClicked: ui.isOpen = !ui.isOpen
+                        }
+                    }
+                }
+            }
+
+            // CENTER: Clickable Date & Time Pill (locked to horizontal midpoint of barWindow)
+            Rectangle {
+                id: clockPill
+                anchors.centerIn: parent
+                height: 22
+                width: clockRow.implicitWidth + 16
+                radius: 4
+                color: barWindow.calendarOpen || clockMouse.containsMouse ? root.nord2 : root.nord1
+                border.width: 1
+                border.color: barWindow.calendarOpen ? root.nord8 : root.nord3
+
+                Row {
+                    id: clockRow
+                    anchors.centerIn: parent
+                    spacing: 6
+
+                    Text {
+                        text: "󰥔"
+                        font.family: "JetBrainsMono Nerd Font"
+                        font.pixelSize: 12
+                        color: root.nord8
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+
+                    Text {
+                        id: clockLabel
+                        text: root.clockText
+                        font.family: "JetBrainsMono Nerd Font"
+                        font.pixelSize: 12
+                        color: root.nord6
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+
+                MouseArea {
+                    id: clockMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: barWindow.calendarOpen = !barWindow.calendarOpen
+                }
+            }
+
+            // Dismiss calendar popup when clicking anywhere outside
+            HyprlandFocusGrab {
+                windows: [ calendarPopup ]
+                active: barWindow.calendarOpen
+                onCleared: barWindow.calendarOpen = false
+            }
+
+            // Omarchy / Ryuku-Style Minimalist Calendar Popup
+            PopupWindow {
+                id: calendarPopup
+                anchor.window: barWindow
+                anchor.rect.x: Math.round((barWindow.width - implicitWidth) / 2)
+                anchor.rect.y: barWindow.height + 6
+                anchor.rect.width: implicitWidth
+                anchor.rect.height: 1
+
+                visible: barWindow.calendarOpen
+                implicitWidth: 276
+                implicitHeight: calCol.implicitHeight + 24
+                color: "transparent"
+
+                property date viewDate: new Date()
+                readonly property date today: new Date()
+
+                function shiftMonth(delta) {
+                    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + delta, 1)
+                }
+
+                function resetToday() {
+                    viewDate = new Date()
+                }
+
+                function isoWeekNumber(d) {
+                    const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
+                    const dayNum = date.getUTCDay() || 7
+                    date.setUTCDate(date.getUTCDate() + 4 - dayNum)
+                    const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1))
+                    return Math.ceil((((date - yearStart) / 86400000) + 1) / 7)
+                }
+
+                function buildDays(refDate) {
+                    const year = refDate.getFullYear()
+                    const month = refDate.getMonth()
+                    const firstWeekday = new Date(year, month, 1).getDay()
+                    const daysInMonth = new Date(year, month + 1, 0).getDate()
+                    const daysInPrev = new Date(year, month, 0).getDate()
+
+                    const cells = []
+                    for (let i = firstWeekday - 1; i >= 0; i--) {
+                        cells.push({ day: daysInPrev - i, currentMonth: false, isToday: false })
+                    }
+                    for (let d = 1; d <= daysInMonth; d++) {
+                        const isNow = (d === today.getDate() &&
+                                       month === today.getMonth() &&
+                                       year === today.getFullYear())
+                        cells.push({ day: d, currentMonth: true, isToday: isNow })
+                    }
+                    const rem = 42 - cells.length
+                    for (let n = 1; n <= rem; n++) {
+                        cells.push({ day: n, currentMonth: false, isToday: false })
+                    }
+                    return cells
+                }
+
+                onVisibleChanged: {
+                    if (visible) {
+                        resetToday()
+                        uptimeProc.running = true
+                    }
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 6
+                    color: root.nord0
+                    border.width: 2
+                    border.color: root.nord8
+
+                    ColumnLayout {
+                        id: calCol
+                        anchors.fill: parent
+                        anchors.margins: 12
+                        spacing: 8
+
+                        // Header: Month Year (click to jump back to today) + Prev/Next controls
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 6
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: Qt.formatDateTime(calendarPopup.viewDate, "MMMM yyyy")
+                                font.family: "JetBrainsMono Nerd Font"
+                                font.pixelSize: 13
+                                font.bold: true
+                                color: root.nord6
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: calendarPopup.resetToday()
+                                }
+                            }
+
+                            Rectangle {
+                                width: 24
+                                height: 22
+                                radius: 4
+                                color: prevMonthMouse.containsMouse ? root.nord2 : root.nord1
+                                border.width: 1
+                                border.color: root.nord3
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "‹"
+                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.pixelSize: 14
+                                    color: root.nord6
+                                }
+
+                                MouseArea {
+                                    id: prevMonthMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: calendarPopup.shiftMonth(-1)
+                                }
+                            }
+
+                            Rectangle {
+                                width: 24
+                                height: 22
+                                radius: 4
+                                color: nextMonthMouse.containsMouse ? root.nord2 : root.nord1
+                                border.width: 1
+                                border.color: root.nord3
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "›"
+                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.pixelSize: 14
+                                    color: root.nord6
+                                }
+
+                                MouseArea {
+                                    id: nextMonthMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: calendarPopup.shiftMonth(1)
+                                }
+                            }
+                        }
+
+                        // Thin divider
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: root.nord3
+                        }
+
+                        // Weekday Header Row
+                        Grid {
+                            Layout.fillWidth: true
+                            columns: 7
+
+                            Repeater {
+                                model: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
+
+                                delegate: Item {
+                                    required property int index
+                                    required property string modelData
+                                    width: calCol.width / 7
+                                    height: 20
+
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: modelData
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                        color: (index === 0 || index === 6) ? root.nord8 : root.nord4
+                                    }
+                                }
+                            }
+                        }
+
+                        // 6x7 Calendar Day Grid
+                        Grid {
+                            Layout.fillWidth: true
+                            columns: 7
+
+                            Repeater {
+                                model: calendarPopup.buildDays(calendarPopup.viewDate)
+
+                                delegate: Item {
+                                    required property var modelData
+                                    width: calCol.width / 7
+                                    height: 26
+
+                                    Rectangle {
+                                        anchors.centerIn: parent
+                                        width: 24
+                                        height: 22
+                                        radius: 4
+                                        color: modelData.isToday
+                                               ? root.nord8
+                                               : (dayHover.containsMouse && modelData.currentMonth
+                                                  ? root.nord2
+                                                  : "transparent")
+
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: modelData.day
+                                            font.family: "JetBrainsMono Nerd Font"
+                                            font.pixelSize: 11
+                                            font.bold: modelData.isToday
+                                            color: modelData.isToday
+                                                   ? root.nord0
+                                                   : (modelData.currentMonth ? root.nord6 : root.nord3)
+                                        }
+
+                                        MouseArea {
+                                            id: dayHover
+                                            anchors.fill: parent
+                                            hoverEnabled: modelData.currentMonth
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Footer Divider
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: root.nord3
+                        }
+
+                        // Bottom Footer: ISO Week Number + FreeBSD Uptime
+                        RowLayout {
+                            Layout.fillWidth: true
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: "Wk " + calendarPopup.isoWeekNumber(calendarPopup.viewDate)
+                                font.family: "JetBrainsMono Nerd Font"
+                                font.pixelSize: 11
+                                font.bold: true
+                                color: root.nord8
+                            }
+
+                            Text {
+                                text: root.uptimeText
+                                font.family: "JetBrainsMono Nerd Font"
+                                font.pixelSize: 11
+                                color: root.nord4
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Dismiss weather popup when clicking anywhere outside
+            HyprlandFocusGrab {
+                windows: [ weatherPopup ]
+                active: barWindow.weatherMenuOpen
+                onCleared: barWindow.weatherMenuOpen = false
+            }
+
+            // 3-Day Forecast Popup anchored beneath weatherPill
+            PopupWindow {
+                id: weatherPopup
+                anchor.window: barWindow
+                anchor.rect.x: Math.min(
+                    barWindow.width - implicitWidth - 10,
+                    Math.max(10, weatherPill.mapToItem(null, 0, 0).x + Math.round((weatherPill.width - implicitWidth) / 2))
+                )
+                anchor.rect.y: barWindow.height + 6
+                anchor.rect.width: implicitWidth
+                anchor.rect.height: 1
+
+                visible: barWindow.weatherMenuOpen
+                implicitWidth: 320
+                implicitHeight: weatherCol.implicitHeight + 24
+                color: "transparent"
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 6
+                    color: root.nord0
+                    border.width: 2
+                    border.color: root.nord8
+
+                    ColumnLayout {
+                        id: weatherCol
+                        anchors.fill: parent
+                        anchors.margins: 12
+                        spacing: 8
+
+                        // Header: Location + Refresh Button
+                        RowLayout {
+                            Layout.fillWidth: true
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: "PONTIAC, MI • 3-DAY FORECAST"
+                                font.family: "JetBrainsMono Nerd Font"
+                                font.pixelSize: 10
+                                font.bold: true
+                                color: root.nord8
+                            }
+
+                            Rectangle {
+                                width: 20
+                                height: 18
+                                radius: 4
+                                color: wxRefreshMouse.containsMouse ? root.nord2 : root.nord1
+                                border.width: 1
+                                border.color: root.nord3
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "\uf021"
+                                    font.family: "JetBrainsMono Nerd Font"
+                                    font.pixelSize: 10
+                                    color: root.nord6
+                                }
+
+                                MouseArea {
+                                    id: wxRefreshMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: weatherProc.running = true
+                                }
+                            }
+                        }
+
+                        // Current Conditions Summary Line
+                        Text {
+                            visible: root.weatherDetails.length > 0
+                            Layout.fillWidth: true
+                            text: root.weatherDetails
+                            font.family: "JetBrainsMono Nerd Font"
+                            font.pixelSize: 11
+                            color: root.nord4
+                            wrapMode: Text.WordWrap
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: root.nord3
+                        }
+
+                        // 3-Day Cards
+                        Repeater {
+                            model: root.forecastDays
+
+                            Rectangle {
+                                required property var modelData
+                                required property int index
+                                Layout.fillWidth: true
+                                height: 34
+                                radius: 4
+                                color: index === 0 ? root.nord2 : root.nord1
+                                border.width: 1
+                                border.color: index === 0 ? root.nord8 : root.nord3
+
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 8
+                                    anchors.rightMargin: 8
+                                    spacing: 8
+
+                                    Text {
+                                        Layout.preferredWidth: 64
+                                        text: modelData.label
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 11
+                                        font.bold: index === 0
+                                        color: index === 0 ? root.nord8 : root.nord6
+                                    }
+
+                                    Text {
+                                        text: modelData.icon
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 13
+                                        color: root.nord6
+                                    }
+
+                                    Text {
+                                        Layout.fillWidth: true
+                                        text: modelData.desc
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 11
+                                        color: root.nord4
+                                        elide: Text.ElideRight
+                                    }
+
+                                    Text {
+                                        text: "💧" + modelData.rain
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 10
+                                        color: root.nord9
+                                    }
+
+                                    Text {
+                                        text: modelData.highF + "° / " + modelData.lowF + "°"
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                        color: root.nord6
+                                    }
+                                }
+                            }
+                        }
+
+                        Text {
+                            visible: root.forecastDays.length === 0
+                            Layout.fillWidth: true
+                            text: "Loading forecast..."
+                            font.family: "JetBrainsMono Nerd Font"
+                            font.pixelSize: 11
+                            color: root.nord4
                         }
                     }
                 }
