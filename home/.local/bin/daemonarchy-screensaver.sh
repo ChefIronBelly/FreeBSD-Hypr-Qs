@@ -9,6 +9,12 @@ fi
 LOGO="/home/chef/.config/daemonarchy/logo.txt"
 TTE="/home/chef/.local/bin/tte"
 
+# Nord defaults, overridden by active theme
+SS_ACCENT="88C0D0"
+SS_MUTED="81A1C1"
+SS_CYAN="8FBCBB"
+[ -f "/home/chef/.config/quickshell/screensaver_theme.sh" ] && . "/home/chef/.config/quickshell/screensaver_theme.sh"
+
 date +%s > "$STAMPFILE"
 
 foot --app-id=DaemonarchyScreensaver --fullscreen \
@@ -27,8 +33,16 @@ foot --app-id=DaemonarchyScreensaver --fullscreen \
 
     sleep 0.2
 
+    EFFECTS="beams binarypath decrypt expand laseretch matrix middleout print rain rings slice slide sweep synthgrid waves wipe"
+    COUNT=$(set -- $EFFECTS; echo $#)
+
     while true; do
-      "$1" -i "$2" --canvas-width 0 --canvas-height 0 --anchor-text c --random-effect --no-eol &
+      IDX=$(jot -r 1 1 "$COUNT")
+      EFFECT=$(set -- $EFFECTS; eval "echo \${$IDX}")
+
+      "$1" -i "$2" \
+        --canvas-width 0 --canvas-height 0 --anchor-text c --no-eol \
+        "$EFFECT" --final-gradient-stops "$3" "$4" "$5" &
       TTE_PID=$!
       while kill -0 "$TTE_PID" 2>/dev/null; do
         KEY=$(dd bs=1 count=1 2>/dev/null)
@@ -38,7 +52,7 @@ foot --app-id=DaemonarchyScreensaver --fullscreen \
         fi
       done
     done
-  ' sh "$TTE" "$LOGO" &
+  ' sh "$TTE" "$LOGO" "$SS_ACCENT" "$SS_MUTED" "$SS_CYAN" &
 
 echo $! > "$PIDFILE"
 

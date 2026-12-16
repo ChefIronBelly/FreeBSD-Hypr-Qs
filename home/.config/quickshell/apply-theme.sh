@@ -64,8 +64,9 @@ EOF
 mv -f "$TMP_LUA" "$HOME/.config/hypr/theme_colors.lua"
 
 if command -v hyprctl >/dev/null 2>&1; then
-    if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
-        HYPRLAND_INSTANCE_SIGNATURE=$(ls -1t "$XDG_RUNTIME_DIR/hypr" 2>/dev/null | head -n 1)
+    XDG_RT="${XDG_RUNTIME_DIR:-/var/run/xdg/${USER:-chef}}"
+    if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ] && [ -d "$XDG_RT/hypr" ]; then
+        HYPRLAND_INSTANCE_SIGNATURE=$(ls -1t "$XDG_RT/hypr" 2>/dev/null | head -n 1)
         export HYPRLAND_INSTANCE_SIGNATURE
     fi
     hyprctl reload >/dev/null 2>&1
@@ -167,3 +168,85 @@ mv -f "$TMP_MAKO" "$HOME/.config/mako/config"
 if command -v makoctl >/dev/null 2>&1; then
     makoctl reload >/dev/null 2>&1
 fi
+
+# 5. Write Fastfetch config.jsonc atomically
+mkdir -p "$HOME/.config/fastfetch"
+TMP_FF="$HOME/.config/fastfetch/config.jsonc.tmp.$$"
+cat > "$TMP_FF" <<EOF
+{
+    "\$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "small",
+        "color": {
+            "1": "#${ACCENT}",
+            "2": "#${MUTED}"
+        },
+        "padding": {
+            "top": 1,
+            "left": 1,
+            "right": 2
+        }
+    },
+    "display": {
+        "separator": "  ",
+        "color": {
+            "keys": "#${ACCENT}",
+            "title": "#${CYAN}"
+        },
+        "percent": {
+            "type": 1
+        }
+    },
+    "modules": [
+        "title",
+        "separator",
+        "os",
+        "kernel",
+        "uptime",
+        "packages",
+        "shell",
+        "wm",
+        "terminal",
+        "cpu",
+        "gpu",
+        "memory",
+        "disk",
+        "break",
+        "colors"
+    ]
+}
+EOF
+mv -f "$TMP_FF" "$HOME/.config/fastfetch/config.jsonc"
+
+if command -v nvim >/dev/null 2>&1; then
+    XDG_RT="${XDG_RUNTIME_DIR:-/var/run/xdg/${USER:-chef}}"
+    for sock in $(find "$XDG_RT" /tmp -maxdepth 3 -type s -name "nvim.*.0" 2>/dev/null | sort -u); do
+        nvim --server "$sock" --remote-send '<C-\><C-n>:lua package.loaded["theme_colors"]=nil; require("theme_colors").apply()<CR>' >/dev/null 2>&1
+    done
+fi
+
+# 7. Write hyprlock theme variables atomically
+mkdir -p "$HOME/.config/hypr"
+TMP_HLOCK="$HOME/.config/hypr/hyprlock_theme.conf.tmp.$$"
+cat > "$TMP_HLOCK" <<EOF
+\$theme_bg = rgb($BG)
+\$theme_surface = rgba(${SURFACE}cc)
+\$theme_fg = rgb($BRIGHT)
+\$theme_muted = rgb($MUTED)
+\$theme_accent = rgb($ACCENT)
+\$theme_alert = rgb($ALERT)
+\$theme_warn = rgb($WARN)
+EOF
+mv -f "$TMP_HLOCK" "$HOME/.config/hypr/hyprlock_theme.conf"
+
+# 8. Write Daemonarchy screensaver palette variables atomically
+mkdir -p "$HOME/.config/quickshell"
+TMP_SS="$HOME/.config/quickshell/screensaver_theme.sh.tmp.$$"
+cat > "$TMP_SS" <<EOF
+SS_BG="$BG"
+SS_FG="$BRIGHT"
+SS_ACCENT="$ACCENT"
+SS_MUTED="$MUTED"
+SS_CYAN="$CYAN"
+EOF
+mv -f "$TMP_SS" "$HOME/.config/quickshell/screensaver_theme.sh"
