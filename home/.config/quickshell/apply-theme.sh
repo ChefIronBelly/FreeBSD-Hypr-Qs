@@ -212,10 +212,10 @@ cat > "$TMP_FF" <<EOF
         "memory",
         "disk",
         "break",
-{
-  "type": "colors",
-  "symbol": "circle"
-}
+		{
+		"type": "colors",
+		"symbol": "circle"
+		}
     ]
 }
 EOF
