@@ -176,7 +176,7 @@ cat > "$TMP_FF" <<EOF
 {
     "\$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
-        "type": "small",
+        "type": "auto",
         "color": {
             "1": "#${ACCENT}",
             "2": "#${MUTED}"
