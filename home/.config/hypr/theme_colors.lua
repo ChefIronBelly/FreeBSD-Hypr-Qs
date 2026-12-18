@@ -1,6 +1,6 @@
 return {
-    accent = "fabd2f",
-    accent_alt = "fe8019",
-    overlay = "665c54",
-    bg = "282828",
+    accent = "88C0D0",
+    accent_alt = "81A1C1",
+    overlay = "4C566A",
+    bg = "2E3440",
 }

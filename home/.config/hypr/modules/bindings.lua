@@ -3,6 +3,17 @@ local M = {}
 function M.setup()
     local mainMod = "SUPER"
     local terminal = "foot"
+	local function term_cmd(cmd, app_id)
+        local id_flag = app_id and (" --app-id " .. app_id) or ""
+        local wait_key = "stty -echo -icanon min 1 time 0 2>/dev/null; " ..
+                         "dd bs=1 count=1 >/dev/null 2>&1; " ..
+                         "stty echo icanon 2>/dev/null"
+        local inner = cmd .. "; " .. wait_key
+        return hl.dsp.exec_cmd(
+            terminal .. id_flag .. " -e /bin/sh -c " ..
+            string.format("'%s'", inner:gsub("'", "'\\''"))
+        )
+    end
     local fileManager = "nautilus"
     local menu = "fuzzel"
     local surf = "chrome"
@@ -13,6 +24,13 @@ function M.setup()
     local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
     -- closeWindowBind:set_enabled(false)
 
+	-- ZFS pool health & dataset summary
+    hl.bind(mainMod .. " + Z", term_cmd(
+        "zpool status; echo '---'; zfs list -o name,used,avail,refer,mountpoint",
+        "foot-zfs"
+    ))
+	-- System info / about (opens foot running fastfetch)
+    hl.bind(mainMod .. " + A", term_cmd("fastfetch", "foot-about"))
 	hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
     hl.bind(mainMod .. " + ALT + R", hl.dsp.reload_config())
     hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))

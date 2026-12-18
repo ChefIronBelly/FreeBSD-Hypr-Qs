@@ -406,7 +406,7 @@ ShellRoot {
     property string clockText: ""
 
     function updateClock() {
-        root.clockText = Qt.formatDateTime(new Date(), "ddd MMM d  h:mm AP")
+        root.clockText = Qt.formatDateTime(new Date(), "ddd, MMM d  h:mm AP")
     }
 
     Timer {

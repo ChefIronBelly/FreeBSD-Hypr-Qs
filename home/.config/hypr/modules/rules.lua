@@ -27,6 +27,30 @@ hl.window_rule({
         blur = true,
         ignore_alpha = 0.3,
     })
+    
+    hl.window_rule({
+        name = "about-fastfetch",
+        match = { class = "foot-about" },
+        float = true,
+        center = true,
+        size = { 900, 560 },
+    })
+    
+    hl.window_rule({
+        name = "about-fastfetch",
+        match = { class = "foot-about" },
+        float = true,
+        center = true,
+        size = { 900, 560 },
+    })
+
+    hl.window_rule({
+        name = "zfs-status",
+        match = { class = "foot-zfs" },
+        float = true,
+        center = true,
+        size = { 960, 580 },
+    })
 end
 
 return M
