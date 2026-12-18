@@ -15,7 +15,7 @@ function M.setup()
         spawn_once("mako", "mako", "mako")
         spawn_once("hyprpaper", "hyprpaper", "hyprpaper")
         spawn_once("hypridle", "hypridle", "hypridle")
-        spawn_once("qs|quickshell", "qs", "qs")
+        spawn_once("qs|quickshell", "env QT_SCALE_FACTOR=1.1 qs", "qs")
     end, { timeout = 500, type = "oneshot" })
 end
 
