@@ -121,7 +121,7 @@ mkdir -p "$HOME/.config/mako"
 TMP_MAKO="$HOME/.config/mako/config.tmp.$$"
 cat > "$TMP_MAKO" <<EOF
 # Appearance & Typography
-font=JetBrainsMono Nerd Font 10
+font=JetBrainsMono Nerd Font 12
 background-color=#${BG}
 text-color=#${FG}
 border-color=#${ACCENT}
