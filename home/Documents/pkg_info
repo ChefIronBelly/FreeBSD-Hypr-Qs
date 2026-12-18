@@ -20,6 +20,7 @@ btop-1.4.8                     Monitor of resources
 cairo-1.18.6_1,3               Vector graphics library with cross-device output support
 cantarell-fonts-0.311          Cantarell, a Humanist sans-serif font family
 chromium-158.0.8127.36_2       Google web browser based on WebKit
+cliamp-2.2.0_3                 Retro terminal music player inspired by Winamp 2.x
 colord-1.4.8_2                 Manage color profiles to accurately color input/output devices
 consolekit2-2.0.0_2            Framework for defining and tracking users
 cpu-microcode-amd-20251202     AMD CPU microcode updates
@@ -62,7 +63,7 @@ freetype2-2.14.3_1             Free and portable TrueType font rendering engine
 fribidi-1.0.18_1               Free Implementation of the Unicode Bidirectional Algorithm
 fusefs-libs3-3.18.3_1          FUSE library version 3 for filesystems implemented in userspace
 fuzzel-1.15.0                  Application launcher for wlroots-based Wayland compositors
-fzf-0.75.0_1                   Blazing fast command-line fuzzy finder
+fzf-0.75.0_2                   Blazing fast command-line fuzzy finder
 gamin-0.1.10_10                File and directory monitoring system
 gcc14-14.2.0_8                 GNU Compiler Collection 14
 gcr-4.4.0.1                    Library for bits of crypto UI and parsing
@@ -73,12 +74,12 @@ geoclue-2.8.2                  D-Bus service that provides location information
 gettext-runtime-1.0_2          GNU gettext runtime libraries and programs
 gettext-tools-1.0_1            GNU gettext development and translation tools
 gexiv2-0.14.7                  GObject-based wrapper around Exiv2 library
-gh-2.103.3_1                   GitHub's official command line tool
+gh-2.103.3_2                   GitHub's official command line tool
 giflib-6.1.3_1                 Tools and library routines for working with GIF images
 git-2.56.1_1                   Distributed source code management tool 
 glib-2.88.3_1,2                Some useful routines of C programming (current stable version)
 glib-networking-2.90.0         Network-related giomodules for glib
-glslang-16.7.0                 OpenGL and OpenGL ES shader front end and validator
+glslang-16.7.0_1               OpenGL and OpenGL ES shader front end and validator
 gmp-6.3.0_1                    Free library for arbitrary precision arithmetic
 gnome-autoar-0.4.5_1           Glib wrapper around libarchives
 gnome-desktop-44.5_1           Additional UI API for GNOME
@@ -93,44 +94,44 @@ graphene-1.10.8_1              Optimizations for speeding up vector operations
 graphite2-1.3.15_2             Rendering capabilities for complex non-Roman writing systems
 grim-1.5.0                     Grab images from a Wayland compositor
 gsettings-desktop-schemas-47.1_2 Collection of globally shared GSetting schemas
-gstreamer1-1.28.9              Media applications framework
-gstreamer1-libav-1.28.9        GStreamer plug-in with many audio/video decoders/encoders
-gstreamer1-plugins-1.28.9_1    GStreamer written collection of plugins handling several media types
-gstreamer1-plugins-a52dec-1.28.9 GStreamer ATSC A/52 stream aka AC-3 (dvd audio) plugin
-gstreamer1-plugins-bad-1.28.9  GStreamer-plugins that need more quality, testing or documentation
-gstreamer1-plugins-core-1.28.9 Core set of typical audio and video GStreamer plugins
-gstreamer1-plugins-dts-1.28.9  GStreamer dts audio decode plugin
-gstreamer1-plugins-dvdread-1.28.9 GStreamer DVD access plugin with libdvdread
-gstreamer1-plugins-gl-1.28.9   GStreamer GL graphics plugin
-gstreamer1-plugins-good-1.28.9 GStreamer-plugins good-quality plug-ins
-gstreamer1-plugins-mpg123-1.28.9 GStreamer MPEG Layer 1, 2, and 3 plugin
-gstreamer1-plugins-ogg-1.28.9  GStreamer Ogg bitstream plugin
-gstreamer1-plugins-pango-1.28.9 GStreamer pango textoverlay plugin
-gstreamer1-plugins-png-1.28.9  GStreamer png plugin
-gstreamer1-plugins-pulse-1.28.9 GStreamer pulseaudio plugin
-gstreamer1-plugins-resindvd-1.28.9 GStreamer resindvd DVD playback plugin
-gstreamer1-plugins-theora-1.28.9 GStreamer theora plugin
-gstreamer1-plugins-ugly-1.28.9 GStreamer-plugins set of good-quality plug-ins that might have distribution problems
-gstreamer1-plugins-vorbis-1.28.9 GStreamer vorbis encoder/decoder plugin
+gstreamer1-1.28.10             Media applications framework
+gstreamer1-libav-1.28.10       GStreamer plug-in with many audio/video decoders/encoders
+gstreamer1-plugins-1.28.10     GStreamer written collection of plugins handling several media types
+gstreamer1-plugins-a52dec-1.28.10 GStreamer ATSC A/52 stream aka AC-3 (dvd audio) plugin
+gstreamer1-plugins-bad-1.28.10 GStreamer-plugins that need more quality, testing or documentation
+gstreamer1-plugins-core-1.28.10 Core set of typical audio and video GStreamer plugins
+gstreamer1-plugins-dts-1.28.10 GStreamer dts audio decode plugin
+gstreamer1-plugins-dvdread-1.28.10 GStreamer DVD access plugin with libdvdread
+gstreamer1-plugins-gl-1.28.10  GStreamer GL graphics plugin
+gstreamer1-plugins-good-1.28.10 GStreamer-plugins good-quality plug-ins
+gstreamer1-plugins-mpg123-1.28.10 GStreamer MPEG Layer 1, 2, and 3 plugin
+gstreamer1-plugins-ogg-1.28.10 GStreamer Ogg bitstream plugin
+gstreamer1-plugins-pango-1.28.10 GStreamer pango textoverlay plugin
+gstreamer1-plugins-png-1.28.10 GStreamer png plugin
+gstreamer1-plugins-pulse-1.28.10 GStreamer pulseaudio plugin
+gstreamer1-plugins-resindvd-1.28.10 GStreamer resindvd DVD playback plugin
+gstreamer1-plugins-theora-1.28.10 GStreamer theora plugin
+gstreamer1-plugins-ugly-1.28.10 GStreamer-plugins set of good-quality plug-ins that might have distribution problems
+gstreamer1-plugins-vorbis-1.28.10 GStreamer vorbis encoder/decoder plugin
 gtk-doc-1.37.0                 Documentation generator for GLib/GTK based code
 gtk-update-icon-cache-3.24.42  Gtk-update-icon-cache utility from the Gtk+ toolkit
 gtk3-3.24.52_1                 Graphical UI toolkit (GTK3 library)
 gtk4-4.22.5_1                  Gimp Toolkit for X11 GUI (current stable version)
-gvfs-1.58.4_2                  GNOME virtual file system
+gvfs-1.58.4_3                  GNOME virtual file system
 harfbuzz-15.2.0_1              OpenType text shaping engine
 harfbuzz-icu-15.2.0            Harfbuzz ICU support
 hicolor-icon-theme-0.18        High-color icon theme shell from the FreeDesktop project
 highway-1.4.0                  Performance-portable, length-agnostic SIMD with runtime dispatch
 hwdata-0.414,1                 Database of IDs used in PCI, PNP and USB devices
 hyprcursor-0.1.14              Hyprland cursor format, library and utilities
-hyprgraphics-0.7.0             Hyprland graphics / resource utilities
+hyprgraphics-0.8.0             Hyprland graphics / resource utilities
 hypridle-0.1.8                 Hyprland's idle daemon
-hyprland-0.57.2_1              Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
-hyprland-guiutils-0.2.2_2      Hyprland GUI utilities
+hyprland-0.57.2_2              Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
+hyprland-guiutils-0.2.2_3      Hyprland GUI utilities
 hyprlang-0.6.8_3               Official implementation library for the hypr config language
-hyprlock-0.9.7_1               Hyprland's GPU-accelerated screen locking utility
-hyprpaper-0.8.5_2              Blazing fast Wayland wallpaper utility with IPC controls
-hyprtoolkit-0.7.0              Modern C++ Wayland-native GUI toolkit
+hyprlock-0.9.8                 Hyprland's GPU-accelerated screen locking utility
+hyprpaper-0.8.5_4              Blazing fast Wayland wallpaper utility with IPC controls
+hyprtoolkit-0.8.0              Modern C++ Wayland-native GUI toolkit
 hyprutils-0.14.5               Hyprland utilities library used across the ecosystem
 hyprwire-0.3.1_2               Fast and consistent wire protocol for IPC
 icu-76.1_1,1                   International Components for Unicode (from IBM)
@@ -147,7 +148,7 @@ jpeg-turbo-3.2.1_1             SIMD-accelerated JPEG codec which replaces libjpe
 jq-1.8.2_1                     Lightweight and flexible command-line JSON processor
 json-glib-1.10.8               JSON (RFC 4627) interface for Glib
 jsoncpp-1.9.8_1                JSON reader and writer library for C++
-lame-4.0_1                     Fast MP3 encoder kit
+lame-4.1                       Fast MP3 encoder kit
 lcms2-2.20_1                   Accurate, fast, and small-footprint color management engine
 lerc-4.3.0                     C++ library for Limited Error Raster Compression
 libICE-1.1.2_1,1               Inter Client Exchange library for X11
@@ -203,7 +204,7 @@ libexif-0.6.26_1               Library to read digital camera file meta-data
 libffi-3.8.2                   Foreign Function Interface
 libfontenc-1.1.10              The fontenc Library
 libfyaml-0.9.6_1               YAML parser and emitter
-libgcrypt-1.12.4_1             General purpose cryptographic library based on the code from GnuPG
+libgcrypt-1.12.5               General purpose cryptographic library based on the code from GnuPG
 libgd-2.3.3_14,1               Graphics library for fast creation of images
 libglvnd-1.7.0                 GL Vendor-Neutral Dispatch library
 libgpg-error-1.62              Common error values for all GnuPG components
@@ -259,11 +260,13 @@ libunibreak-7.0,1              Implementation of the line and word breaking algo
 libunistring-1.5               Unicode string library
 libunwind-20250904_1           Generic stack unwinding library
 libuuid-2.42.4                 Library to generate or parse 128-bit Universally Unique IDs (UUIDs)
+libuv-1.52.1_2                 Multi-platform support library with a focus on asynchronous I/O
 libv4l-1.23.0_5                Video4Linux library
 libva-2.24.1                   VAAPI wrapper and dummy driver
 libvdpau-1.5                   VDPAU wrapper and tracing library
 libvorbis-1.3.7_3,3            Audio compression codec library
 libvpx-1.17.0_1                VP8/VP9 reference encoder/decoder
+libvterm-0.3.3_1               Implementation of a VT220/xterm/ECMA-48 terminal emulator
 libwacom-2.19.1                Adds tablet support to libinput
 libx264-0.165.3223_1           H.264/MPEG-4 AVC Video Encoding (Library)
 libxcb-1.17.0_1                The X protocol C-language Binding (XCB) library
@@ -277,15 +280,19 @@ libzip-1.12.1_1                C library for reading, creating, and modifying ZI
 llvm19-19.1.7_6                LLVM and Clang
 lmdb0-0.9.36_1                 OpenLDAP Lightning Memory-Mapped Database (legacy)
 localsearch-3.8.2_5            collection of data extractors for Tracker/Nepomuk
+lua51-5.1.5_11                 Small, compilable scripting language providing easy access to C code
+lua51-bitop-1.0.4              Bitwise operations on numbers
+lua51-lpeg-1.1.0               PEG-based pattern-matching library for Lua
 lua53-5.3.6_2                  Powerful, efficient, lightweight, embeddable scripting language
 lua54-5.4.8_1                  Powerful, efficient, lightweight, embeddable scripting language
 lua55-5.5.1_1                  Powerful, efficient, lightweight, embeddable scripting language
 luajit-2.1.0.20260908_1        Just-In-Time Compiler for Lua
+luv-1.53.0.1                   libuv bindings for lua
 lzo2-2.10_3                    Portable speedy, lossless data compression library
 mako-1.11.0                    Lightweight Wayland notification daemon
 mc-4.8.33                      Midnight Commander, a free Norton Commander clone
-mesa-dri-26.2.2_1              OpenGL hardware acceleration drivers for DRI2+
-mesa-libs-26.2.2_1             OpenGL libraries that support GLX and EGL clients
+mesa-dri-26.2.2_2              OpenGL hardware acceleration drivers for DRI2+
+mesa-libs-26.2.2_2             OpenGL libraries that support GLX and EGL clients
 meson-1.12.1,1                 High performance build system
 minizip-1.4_1                  Zip library and programs from Zlib distribution
 mkfontscale-1.2.4              Creates an index of scalable font files for X
@@ -294,8 +301,11 @@ mpdecimal-4.0.1                C/C++ arbitrary precision decimal floating point 
 mpfr-4.2.2,1                   Library for multiple-precision floating-point computations
 mpg123-1.34.0                  Command-line player for MPEG Layer 1, 2, and 3 audio files
 mpv-0.42.0_1,1                 Free and open-source general-purpose video player
+mpv-mpris-1.3                  MPRIS plugin for mpv
+msgpack-c-7.0.2                Efficient binary serialization, like JSON but smaller and faster
 muparser-2.3.5                 Mathematical expressions parser library written in C++
 nautilus-47.6_2                File manager for the GNOME desktop
+neovim-0.13.0                  Next-generation Vim
 nerd-fonts-3.5.1               Meta-port for all Nerd Fonts
 nerd-fonts-0xproto-3.5.1       0xProto Nerd Font
 nerd-fonts-3270-3.5.1          3270 Nerd Font
@@ -421,7 +431,7 @@ poppler-data-0.4.12            Poppler encoding data
 poppler-glib-26.04.0_2         GLib bindings to poppler
 popt-1.19_1,2                  C library for parsing command line parameters
 pugixml-1.16_1                 Light-weight, simple and fast XML parser for C++ with XPath support
-pulseaudio-17.0_7              Sound server for UNIX
+pulseaudio-17.0_8              Sound server for UNIX
 py312-aioquic-1.9.1            Implementation of QUIC and HTTP/3
 py312-anyio-4.16.0             High level compatibility layer for multiple asynchronous event loop implementations
 py312-async_generator-1.10_1   Tiny library to add async generators to Python 3.5
@@ -431,7 +441,7 @@ py312-brotli-1.2.1_1           Generic-purpose lossless compression algorithm
 py312-certifi-2026.11.20       Mozilla SSL certificates
 py312-cffi-2.1.1               Foreign Function Interface for Python calling C code
 py312-charset-normalizer-3.5.3 Real First Universal Charset Detector
-py312-cryptography-50.0.2_1,1  Cryptographic recipes and primitives for Python developers
+py312-cryptography-51.0.1,1    Cryptographic recipes and primitives for Python developers
 py312-dbus-1.4.0_1             Python bindings for the D-BUS messaging system
 py312-dnspython-2.9.2,1        DNS toolkit for Python
 py312-h11-0.16.0               Pure-Python, bring-your-own-I/O implementation of HTTP/1.1
@@ -454,7 +464,7 @@ py312-pycryptodomex-3.24.1_1   Cryptographic library for Python
 py312-pygments-2.21.0_1        Syntax highlighter written in Python
 py312-pygobject-3.58.1         Python bindings for GObject Introspection
 py312-pylsqpack-1.1.2          Python wrapper for the ls-qpack QPACK library
-py312-pyopenssl-26.4.0_1,1     Python interface to the OpenSSL library
+py312-pyopenssl-26.5.1,1       Python interface to the OpenSSL library
 py312-pysocks-1.7.1_1          Python SOCKS module
 py312-pyudev-0.24.1_1          Pure Python libudev binding
 py312-pyyaml-6.0.4             YAML parser and emitter for Python
@@ -485,7 +495,7 @@ qt6-quicktimeline-6.12.1       Enables keyframe-based animations and parameteriz
 qt6-shadertools-6.12.1         Provides tools for the cross-platform Qt shader pipeline
 qt6-svg-6.12.1                 Qt6 classes for displaying the contents of SVG files
 qt6-wayland-6.12.1             Qt6 wrapper for Wayland
-quickshell-0.3.2               Building blocks for your desktop
+quickshell-0.3.2_1             Building blocks for your desktop
 re2-20251105                   Fast C++ regex library
 readline-8.3.6_1               Library for editing command lines as they are typed
 samba416-4.16.11_14            Free SMB/CIFS and AD/DC server and client for Unix
@@ -493,17 +503,17 @@ sdbus-cpp-2.4.0                High-level C++ D-Bus library
 sdl2-2.32.10_3                 Cross-platform multimedia development API
 sdocbook-xml-1.1_2,2           "Simplified" DocBook XML DTD
 seatd-0.9.3_2                  Minimal seat management daemon and universal library
-shaderc-2026.4_2               GLSL/HLSL to SPIR-V shader compiler
+shaderc-2026.5                 GLSL/HLSL to SPIR-V shader compiler
 shared-mime-info-2.4_2         MIME types database from the freedesktop.org project
 slurp-1.6.0                    Select a region in a Wayland compositor
 sndio-1.11.0                   Small audio and MIDI framework from the OpenBSD project
-snowballstemmer-3.2.0          Snowball stemmer library for C
+snowballstemmer-3.2.1          Snowball stemmer library for C
 source-code-pro-ttf-2.042      Set of fonts by Adobe designed for coders
 speech-dispatcher-0.12.1_1     Common interface to speech synthesis
 speex-1.2.1_2,1                Audio compression format designed for speech
 speexdsp-1.2.1                 Audio compression format designed for speech
 spirv-llvm-translator-llvm19-19.1.25 Bi-directional translation between SPIR-V and LLVM IR
-spirv-tools-2026.4             Tools for processing SPIR-V intermediate shader language modules
+spirv-tools-2026.5             Tools for processing SPIR-V intermediate shader language modules
 sqlite3-3.54.1_1,1             SQL database engine in a C library
 srt-1.5.7_1                    Secure Reliable Transport (SRT) Protocol
 svt-av1-4.3.1                  Scalable AV1 encoder
@@ -512,9 +522,12 @@ tdb-1.4.9_1,1                  Trivial Database
 tevent-0.15.0_2                Talloc based event loop library
 tiff-4.7.2_1                   Tools and library routines for working with TIFF images
 tinysparql-3.10.1              RDF triple store library with SPARQL 1.1 interface
+tmux-3.8a                      Terminal Multiplexer
 tomlplusplus-3.4.0             TOML config parser and serializer for C++
 totem-pl-parser-3.26.7         GObject-based library to parse a host of playlist formats
+tree-sitter-0.27.2_1           Incremental parser generator
 uchardet-0.0.8_1               Universal charset detection library
+unibilium-2.1.4                Terminfo parsing library
 unix-selfauth-helper-1.1_1     Local self-authentication for pam_exec
 upower-1.91.5                  D-Bus daemon for simplifying power management tasks
 usbids-20261125                Database of all known IDs used in USB devices
@@ -539,7 +552,7 @@ xcb-util-renderutil-0.3.10     Convenience functions for the Render extension
 xcb-util-wm-0.4.2              Framework for window manager implementation
 xcur2png-0.7.1                 Convert X cursors to PNG images
 xdg-desktop-portal-1.22.1_2    Portal frontend service for Flatpak
-xdg-desktop-portal-hyprland-1.5.0_1 xdg-desktop-portal backend for hyprland
+xdg-desktop-portal-hyprland-1.5.0_2 xdg-desktop-portal backend for hyprland
 xdg-utils-1.2.1_1              Tools to allow all applications to integrate with the free desktop
 xkeyboard-config-2.49          X Keyboard Configuration Database
 xmlcatmgr-2.2_4                SGML and XML catalog manager
