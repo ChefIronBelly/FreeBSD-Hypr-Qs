@@ -14,12 +14,6 @@ require("modules.input").setup()
 require("modules.bindings").setup()
 require("modules.rules").setup()
 
---hl.on("hyprland.start", function () 
---   hl.exec_cmd(terminal)
---   hl.exec_cmd("nm-applet")
---  hl.exec_cmd("qs & mako & hyprpaper & hypridle")
---end)
-
 -- Sync Foot theme.ini
 os.execute("mkdir -p " .. home .. "/.config/foot")
 local foot = assert(io.open(home .. "/.config/foot/theme.ini", "w"))
