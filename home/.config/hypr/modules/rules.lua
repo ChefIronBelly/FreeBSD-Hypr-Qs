@@ -48,17 +48,19 @@ function M.setup()
     hl.window_rule({
         name = "about-fastfetch",
         match = { class = "foot-about" },
+        opacity = "0.94 0.90",
         float = true,
         center = true,
-        size = { 900, 560 },
+        size = { 700, 500 },
     })
 
     hl.window_rule({
         name = "zfs-status",
         match = { class = "foot-zfs" },
+        opacity = "0.94 0.90",
         float = true,
         center = true,
-        size = { 960, 580 },
+        size = { 700, 500 },
     })
 end
 
