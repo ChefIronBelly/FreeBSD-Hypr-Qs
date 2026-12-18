@@ -35,14 +35,6 @@ hl.window_rule({
         center = true,
         size = { 900, 560 },
     })
-    
-    hl.window_rule({
-        name = "about-fastfetch",
-        match = { class = "foot-about" },
-        float = true,
-        center = true,
-        size = { 900, 560 },
-    })
 
     hl.window_rule({
         name = "zfs-status",
