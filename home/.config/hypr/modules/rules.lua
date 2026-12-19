@@ -1,6 +1,23 @@
 local M = {}
 
 function M.setup()
+    -- Focus-based border sizing
+    hl.window_rule({
+        name = "border-unfocused",
+        match = {
+            focus = false,
+        },
+        border_size = 1,
+    })
+
+    hl.window_rule({
+        name = "border-focused",
+        match = {
+            focus = true,
+        },
+        border_size = 4,
+    })
+
     hl.window_rule({
         name = "foot-opacity",
         match = {
@@ -9,7 +26,7 @@ function M.setup()
         opacity = "0.94 0.90",
     })
 
-hl.window_rule({
+    hl.window_rule({
         name = "daemonarchy-screensaver",
         match = {
             class = "^(DaemonarchyScreensaver)$",
@@ -27,7 +44,7 @@ hl.window_rule({
         blur = true,
         ignore_alpha = 0.3,
     })
-    
+
     hl.window_rule({
         name = "about-fastfetch",
         match = { class = "foot-about" },
