@@ -26,15 +26,15 @@ echo "${width}x${height}+${offx}+${offy}"
 GEOM=${GEOM:-$(default_geometry)}
 
 statusbar() {
-	
+  
 groups() {
     groups=$(gind.sh)
     echo $groups
 }
 
 mem() {
-	mem=$(freecolor -o | awk 'NR==2 {print substr($3,0,3)}')
-	echo $mem
+  mem=$(freecolor -o | awk 'NR==2 {print substr($3,0,3)}')
+  echo $mem
 }
 
 ip() {
@@ -43,8 +43,8 @@ ip() {
 }
 
 vol() {
-	vol=$( ( mixer -s vol 2> /dev/null || echo - ) | cut -d ':' -f 2 )
-	echo $vol
+  vol=$( ( mixer -s vol 2> /dev/null || echo - ) | cut -d ':' -f 2 )
+  echo $vol
 }
 
 dateclock() {

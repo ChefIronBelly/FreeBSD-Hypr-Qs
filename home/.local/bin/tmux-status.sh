@@ -15,10 +15,10 @@ C7="#cfb9a8"
 
 clock()
 {
-	mtime=$(date +'%H:%M')
-	myear=$(date +'%Y-%m-')
-	mday=$(date +'%d')
-	echo "#[fg=$C7]#[bg=$C1] $mtime"
+  mtime=$(date +'%H:%M')
+  myear=$(date +'%Y-%m-')
+  mday=$(date +'%d')
+  echo "#[fg=$C7]#[bg=$C1] $mtime"
 }
 
 echo `clock`

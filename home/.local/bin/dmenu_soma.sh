@@ -19,8 +19,8 @@ selection="$(echo "$stations" | dmenu "$@" $DMENU_FN $DMENU_NB $DMENU_NF $DMENU_
 player() { mpg123 -@ "$@" & }
 
 if [ "$selection" ]; then
-		#pop.sh "Playing SomaFM channel $selection ..."
-		echo "Playing SomaFM channel $selection ..." | dmenu $DMENU_FN $DMENU_NB $DMENU_NF $DMENU_SF $DMENU_SB
-		player http://somafm.com/$selection.pls
+    #pop.sh "Playing SomaFM channel $selection ..."
+    echo "Playing SomaFM channel $selection ..." | dmenu $DMENU_FN $DMENU_NB $DMENU_NF $DMENU_SF $DMENU_SB
+    player http://somafm.com/$selection.pls
 else exit;
 fi

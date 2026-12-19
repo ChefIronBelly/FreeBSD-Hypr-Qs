@@ -20,33 +20,33 @@ wms=( 2bwm 2wm 9wm aewm afterstep ahwm alopex amiwm antiwm awesome blackbox bspw
     uwm vtwm w9wm weewm wind windowlab wm2 wmaker wmfs wmii wmx xfwm4 xmonad xoat yeahwm )
 
 color-echo() {  # print with colors
-	echo -e "$blu$1: $wht$2"
+  echo -e "$blu$1: $wht$2"
 }
 
 print-kernel() {
-	color-echo 'KERNEL' '   '"$(uname -mrs)"
+  color-echo 'KERNEL' '   '"$(uname -mrs)"
 }
 
 print-shell() {
-	#fshell=$(echo $SHELL | cut -d '/' -f 5)
-	fshell=$(echo $SHELL)
-	color-echo 'SHELL' '    '"$fshell"
+  #fshell=$(echo $SHELL | cut -d '/' -f 5)
+  fshell=$(echo $SHELL)
+  color-echo 'SHELL' '    '"$fshell"
 }
 
 print-term() {
-	color-echo 'TERM' '     '"$TERM"
+  color-echo 'TERM' '     '"$TERM"
 }
 
 print-cpu() {
-	cpu=$(sysctl hw.model | sed -r 's/^.{9}//' | sed 's/("GenuineIntel" 686-class)//')
-	color-echo 'CPU' '     '"$cpu"
+  cpu=$(sysctl hw.model | sed -r 's/^.{9}//' | sed 's/("GenuineIntel" 686-class)//')
+  color-echo 'CPU' '     '"$cpu"
 }
 
 print-packages() {
-	pkgs=$(if TMPDIR=/dev/null ASSUME_ALWAYS_YES=1 PACKAGESITE=file:///nonexistent pkg info pkg >/dev/null 2>&1; then
-	pkg info | wc -l | awk '{print $1}'; else pkg_info | wc -l | awk '{sub(" ", "");print $1}'; fi)
+  pkgs=$(if TMPDIR=/dev/null ASSUME_ALWAYS_YES=1 PACKAGESITE=file:///nonexistent pkg info pkg >/dev/null 2>&1; then
+  pkg info | wc -l | awk '{print $1}'; else pkg_info | wc -l | awk '{sub(" ", "");print $1}'; fi)
 
-	color-echo 'PACKAGES' ' '"$pkgs"
+  color-echo 'PACKAGES' ' '"$pkgs"
 }
 
 print-disk() {
@@ -56,11 +56,11 @@ print-disk() {
 }
 
 print-mem() {
-	# requires freecolor.
-	totalmem=$( freecolor -mo | awk 'NR==2 {print substr($2,0,4)}')
-	usedmem=$( freecolor -mo | awk 'NR==2 {print substr($3,0,3)}')
-	mem="${usedmem}MB / ${totalmem}MB"
-	color-echo 'MEMORY' '   '"$mem"
+  # requires freecolor.
+  totalmem=$( freecolor -mo | awk 'NR==2 {print substr($2,0,4)}')
+  usedmem=$( freecolor -mo | awk 'NR==2 {print substr($3,0,3)}')
+  mem="${usedmem}MB / ${totalmem}MB"
+  color-echo 'MEMORY' '   '"$mem"
 }
 
 print-wm() {
@@ -68,7 +68,7 @@ print-wm() {
         pid=$(pgrep -x -u $USER $wm) # if found, this wmname has running process
         if [[ "$pid" ]]; then
             color-echo 'WM' '       '"$wm"
-	        break
+          break
         fi
     done
     color-echo 'WM' '       '"sowm" # fix me
@@ -81,13 +81,13 @@ print-font() {
 }
 
 print-distro() {
-#	PRETTY_NAME=$(uname)
+# PRETTY_NAME=$(uname)
 . /etc/os-release
-	if [[ -n "$PRETTY_NAME" ]]; then
+  if [[ -n "$PRETTY_NAME" ]]; then
         color-echo 'OS' '       '"$PRETTY_NAME"
-	else
+  else
         color-echo 'OS' '       '"not found"
-	fi
+  fi
 }
 
 print-colors() {

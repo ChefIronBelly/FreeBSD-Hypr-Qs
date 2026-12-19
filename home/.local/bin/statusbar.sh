@@ -26,15 +26,15 @@ echo "${width}x${height}+${offx}+${offy}"
 GEOM=${GEOM:-$(default_geometry)}
 
 statusbar() {
-	
+  
 groups() {
     groups=$(gind.sh)
     echo $groups
 }
 
 mem() {
-	mem=$(free -m | awk 'NR==2 {print $3}')
-	echo $mem
+  mem=$(free -m | awk 'NR==2 {print $3}')
+  echo $mem
 }
 
 memory() {
@@ -57,8 +57,8 @@ ip() {
 }
 
 vol() {
-	vol=$(amixer get Master|awk 'NR==6 {print $5}'|cut -d '%' -f1 | cut -d '[' -f2)
-	echo $vol
+  vol=$(amixer get Master|awk 'NR==6 {print $5}'|cut -d '%' -f1 | cut -d '[' -f2)
+  echo $vol
 }
 
 dateclock() {
