@@ -15,7 +15,7 @@ f2="\e[0;37m"
 
 # or use wm array -- add any that need to be recognized
 wms=( 2bwm 2wm 9wm aewm afterstep ahwm alopex amiwm antiwm awesome blackbox bspwm catwm clfswm ctwm cwm dminiwm dragonflywm dwm echinus \
-    euclid-wm evilpoison evilwm fluxbox flwm fvwm-crystal goomwwm hcwm herbstluftwm i3 icewm jwm karmen larswm lwm matwm2 mcwm monsterwm \
+    euclid-wm evilpoison evilwm fluxbox flwm fvwm-crystal goomwwm hcwm herbstluftwm Hyprland i3 icewm jwm karmen larswm lwm matwm2 mcwm monsterwm \
     musca notion nwm olwm openbox oroborus pekwm ratpoison sapphire sawfish sithwm smallwm snapwm sowm spectrwm sscrotwm stumpwm subtle swm tfwm tinywm tritium twm \
     uwm vtwm w9wm weewm wind windowlab wm2 wmaker wmfs wmii wmx xfwm4 xmonad xoat yeahwm )
 
@@ -64,14 +64,18 @@ print-mem() {
 }
 
 print-wm() {
-    for wm in ${wms[@]}; do          # pgrep through wmname array
-        pid=$(pgrep -x -u $USER $wm) # if found, this wmname has running process
-        if [[ "$pid" ]]; then
-            color-echo 'WM' '       '"$wm"
-          break
+    local wm comms uid
+    uid=$(id -u)
+    comms=$'\n'"$(ps -U "$USER" -o comm= 2>/dev/null || ps -u "$uid" -o comm= 2>/dev/null)"$'\n'
+
+    for wm in "${wms[@]}"; do
+        if [[ "$comms" == *$'\n'"$wm"$'\n'* ]]; then
+            color-echo 'WM' "       $wm"
+            return 0
         fi
     done
-    color-echo 'WM' '       '"sowm" # fix me
+
+    color-echo 'WM' "       unknown"
 }
            
 print-font() {
