@@ -221,6 +221,7 @@ cat > "$TMP_FF" <<EOF
         "packages",
         "shell",
         "wm",
+        "terminalfont",
         "terminal",
         "cpu",
         "gpu",

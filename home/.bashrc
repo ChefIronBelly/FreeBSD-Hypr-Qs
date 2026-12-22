@@ -81,3 +81,4 @@ PS1=""
 #doas() {
 #    su -c "$*"
 #}
+eval "$(starship init bash)"
