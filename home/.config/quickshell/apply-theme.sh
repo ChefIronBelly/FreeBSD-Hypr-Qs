@@ -2,6 +2,21 @@
 THEME="${1:-nord}"
 
 case "$THEME" in
+	miami)
+        BG="160e22"
+        SURFACE="201530"
+        ELEVATED="2e1f42"
+        BORDER="5c4573"
+        FG="f3ebf6"
+        BRIGHT="ffffff"
+        MUTED="9d81af"
+        ACCENT="8cd4e6"
+        ALERT="f195a6"
+        WARN="f4c487"
+        GREEN="93d7b2"
+        MAGENTA="e197be"
+        CYAN="87d6e1"
+        ;;
     tokyoNight|tokyonight)
         BG="1a1b26"
         SURFACE="24283b"
@@ -253,3 +268,9 @@ SS_MUTED="$MUTED"
 SS_CYAN="$CYAN"
 EOF
 mv -f "$TMP_SS" "$HOME/.config/quickshell/screensaver_theme.sh"
+
+# 9. Persist active theme name for Quickshell / ThemeEngine
+mkdir -p "$HOME/.config/quickshell"
+TMP_THEME="$HOME/.config/quickshell/active_theme.tmp.$$"
+printf '%s\n' "$THEME" > "$TMP_THEME"
+mv -f "$TMP_THEME" "$HOME/.config/quickshell/active_theme"

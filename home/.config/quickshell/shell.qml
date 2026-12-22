@@ -150,6 +150,20 @@ ShellRoot {
         randomWallpaper()
     }
 
+    Process {
+        id: themeApplyProc
+    }
+
+    function applyDesktopTheme(themeName) {
+        ui.activeTheme = themeName
+        themeApplyProc.command = [
+            "/bin/sh", "-c",
+            "\"$HOME/.config/quickshell/apply-theme.sh\" \"$1\"",
+            "sh", themeName
+        ]
+        themeApplyProc.running = true
+    }
+
     // Scan ~/Pictures/Wallpapers and its theme subdirectories
     Process {
         id: wpScanProc
@@ -193,7 +207,7 @@ ShellRoot {
                 ? ["all"].concat(keys)
                 : keys
 
-            // Prefer the subdirectory matching ui.activeTheme (e.g., nord, tokyoNight, gruvbox)
+            // Prefer the subdirectory matching ui.activeTheme (e.g., nord, tokyoNight, gruvbox, miami)
             if (!root.syncWallpaperToTheme(true)) {
                 if (root.wallpaperThemes.length > 0 && !root.wallpaperMap[root.currentTheme]) {
                     root.currentTheme = root.wallpaperThemes[0]
@@ -430,6 +444,7 @@ ShellRoot {
             property bool wpMenuOpen: false
             property bool calendarOpen: false
             property bool weatherMenuOpen: false
+            property bool themeMenuOpen: false
 
             readonly property bool showMediaPopup: root.activePlayer !== null
                 && (mediaPillHover.containsMouse || popupHover.containsMouse || mediaPinned)
@@ -811,14 +826,15 @@ ShellRoot {
                         }
                     }
 
-                    // UI Settings Toggle Pill
+                    // UI Settings Toggle (Left) + Theme Switcher Menu (Right)
                     Rectangle {
+                        id: uiPill
                         height: 22
                         width: uiBtnLabel.implicitWidth + 14
                         radius: 4
-                        color: ui.isOpen ? root.nord8 : root.nord1
+                        color: (ui.isOpen || barWindow.themeMenuOpen) ? root.nord8 : root.nord1
                         border.width: 1
-                        border.color: ui.isOpen ? root.nord8 : root.nord3
+                        border.color: (ui.isOpen || barWindow.themeMenuOpen) ? root.nord8 : root.nord3
 
                         Text {
                             id: uiBtnLabel
@@ -827,13 +843,122 @@ ShellRoot {
                             font.family: "JetBrainsMono Nerd Font"
                             font.pixelSize: 11
                             font.bold: true
-                            color: ui.isOpen ? root.nord0 : root.nord8
+                            color: (ui.isOpen || barWindow.themeMenuOpen) ? root.nord0 : root.nord8
                         }
 
                         MouseArea {
                             anchors.fill: parent
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: ui.isOpen = !ui.isOpen
+                            onClicked: mouse => {
+                                if (mouse.button === Qt.LeftButton) {
+                                    barWindow.themeMenuOpen = false
+                                    ui.isOpen = !ui.isOpen
+                                } else if (mouse.button === Qt.RightButton) {
+                                    barWindow.themeMenuOpen = !barWindow.themeMenuOpen
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Dismiss theme popup when clicking anywhere outside
+            HyprlandFocusGrab {
+                windows: [ themePopup ]
+                active: barWindow.themeMenuOpen
+                onCleared: barWindow.themeMenuOpen = false
+            }
+
+            // Quick Desktop Theme Switcher Popup anchored beneath uiPill
+            PopupWindow {
+                id: themePopup
+                anchor.window: barWindow
+                anchor.rect.x: Math.max(10, uiPill.mapToItem(null, 0, 0).x + uiPill.width - implicitWidth)
+                anchor.rect.y: barWindow.height + 6
+                anchor.rect.width: implicitWidth
+                anchor.rect.height: 1
+
+                visible: barWindow.themeMenuOpen
+                implicitWidth: 190
+                implicitHeight: themeCol.implicitHeight + 16
+                color: "transparent"
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 6
+                    color: root.nord0
+                    border.width: 2
+                    border.color: root.nord8
+
+                    ColumnLayout {
+                        id: themeCol
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        spacing: 4
+
+                        Text {
+                            Layout.fillWidth: true
+                            text: "DESKTOP THEME"
+                            font.family: "JetBrainsMono Nerd Font"
+                            font.pixelSize: 10
+                            font.bold: true
+                            color: root.nord8
+                        }
+
+                        Repeater {
+                            model: [
+                                { id: "miami",      label: "miami",      swatch: "#8cd4e6" },
+                                { id: "nord",       label: "nord",       swatch: "#88c0d0" },
+                                { id: "tokyoNight", label: "tokyoNight", swatch: "#bb9af7" },
+                                { id: "gruvbox",    label: "gruvbox",    swatch: "#fabd2f" }
+                            ]
+
+                            Rectangle {
+                                required property var modelData
+                                readonly property bool isCurrent: (ui.activeTheme || "").toLowerCase() === modelData.id.toLowerCase()
+
+                                Layout.fillWidth: true
+                                height: 24
+                                radius: 4
+                                color: isCurrent ? root.nord8 : (themeBtnMouse.containsMouse ? root.nord2 : root.nord1)
+                                border.width: 1
+                                border.color: isCurrent ? root.nord8 : root.nord3
+
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 8
+                                    anchors.rightMargin: 8
+                                    spacing: 8
+
+                                    Rectangle {
+                                        width: 10
+                                        height: 10
+                                        radius: 2
+                                        color: modelData.swatch
+                                    }
+
+                                    Text {
+                                        Layout.fillWidth: true
+                                        text: modelData.label
+                                        font.family: "JetBrainsMono Nerd Font"
+                                        font.pixelSize: 11
+                                        font.bold: isCurrent
+                                        color: isCurrent ? root.nord0 : root.nord6
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: themeBtnMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        root.applyDesktopTheme(modelData.id)
+                                        barWindow.themeMenuOpen = false
+                                    }
+                                }
+                            }
                         }
                     }
                 }

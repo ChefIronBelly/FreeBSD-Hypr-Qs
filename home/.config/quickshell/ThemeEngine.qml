@@ -21,11 +21,10 @@ Item {
     onCornerRadiusChanged: { adapter.cornerRadius = cornerRadius; stateFile.writeAdapter() }
     onWidgetFillChanged: { adapter.widgetFill = widgetFill; stateFile.writeAdapter() }
     onWidgetBorderChanged: { adapter.widgetBorder = widgetBorder; stateFile.writeAdapter() }
-	onActiveThemeChanged: {
+    onActiveThemeChanged: {
         adapter.activeTheme = activeTheme
         stateFile.writeAdapter()
-        const pal = palettes[activeTheme] || palettes.nord
-        syncSystemTheme(activeTheme, pal)
+        syncSystemTheme()
     }
 
     FileView {
@@ -73,6 +72,11 @@ Item {
             bg: "#282828", surface: "#3c3836", elevated: "#504945", border: "#665c54",
             fg: "#ebdbb2", bright: "#fbf1c7", muted: "#928374", accent: "#fabd2f",
             alert: "#fb4934", warn: "#fe8019"
+        },
+		miami: {
+            bg: "#160e22", surface: "#201530", elevated: "#2e1f42", border: "#5c4573",
+            fg: "#f3ebf6", bright: "#ffffff", muted: "#9d81af", accent: "#8cd4e6",
+            alert: "#f195a6", warn: "#f4c487"
         }
     })
 
@@ -96,7 +100,7 @@ Item {
     readonly property color c11: curPal.alert
     readonly property color c13: curPal.warn
 
-	function syncSystemTheme() {
+    function syncSystemTheme() {
         const scriptPath = Qt.resolvedUrl("apply-theme.sh").toString().replace(/^file:\/\//, "")
         Quickshell.execDetached(["/bin/sh", scriptPath, activeTheme])
     }

@@ -179,7 +179,7 @@ PanelWindow {
                 }
             }
 
-            // 5. Color Palette
+			// 5. Color Palette
             Text { text: "Color Palette"; color: shell.themeMuted; font.pixelSize: 12 }
             RowLayout {
                 Layout.fillWidth: true
@@ -188,7 +188,8 @@ PanelWindow {
                     model: [
                         { id: "tokyoNight", label: "Tokyo Night" },
                         { id: "nord", label: "Nord" },
-                        { id: "gruvbox", label: "Gruvbox" }
+                        { id: "gruvbox", label: "Gruvbox" },
+                        { id: "miami", label: "Miami" }
                     ]
                     Rectangle {
                         required property var modelData
