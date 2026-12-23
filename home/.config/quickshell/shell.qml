@@ -158,7 +158,7 @@ ShellRoot {
         ui.activeTheme = themeName
         themeApplyProc.command = [
             "/bin/sh", "-c",
-            "\"$HOME/.config/quickshell/apply-theme.sh\" \"$1\"",
+            "\"$HOME/.local/bin/apply-theme.sh\" \"$1\"",
             "sh", themeName
         ]
         themeApplyProc.running = true

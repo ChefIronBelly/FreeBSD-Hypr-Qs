@@ -52,7 +52,7 @@ function M.setup()
         "  *) next=nord ;; " ..
         "esac; " ..
         "mkdir -p ~/.config/hypr && printf \"%s\\n\" \"$next\" > ~/.config/hypr/.active_theme; " ..
-        "$HOME/.config/quickshell/apply-theme.sh \"$next\"'"
+        "$HOME/.local/bin/apply-theme.sh \"$next\"'"
     ))
 
     -- Move focus with mainMod + arrow keys

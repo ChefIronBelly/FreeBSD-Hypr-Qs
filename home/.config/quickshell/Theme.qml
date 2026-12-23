@@ -43,7 +43,7 @@ Singleton {
 
     function syncSystemTheme() {
         const p = palettes[State.activeTheme] || palettes.tokyoNight
-        const scriptPath = Qt.resolvedUrl("apply-theme.sh").toString().replace(/^file:\/\//, "")
+		const scriptPath = Quickshell.env("HOME") + "/.local/bin/apply-theme.sh"
         console.log("Syncing theme via:", scriptPath, State.activeTheme)
         Quickshell.execDetached([
             "/bin/sh",

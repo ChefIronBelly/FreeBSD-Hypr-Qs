@@ -124,7 +124,7 @@ Item {
     readonly property color c13: curPal.warn
 
     function syncSystemTheme() {
-        const scriptPath = Qt.resolvedUrl("apply-theme.sh").toString().replace(/^file:\/\//, "")
+		const scriptPath = Quickshell.env("HOME") + "/.local/bin/apply-theme.sh"
         Quickshell.execDetached(["/bin/sh", scriptPath, activeTheme, cornerRadius.toString()])
     }
 
