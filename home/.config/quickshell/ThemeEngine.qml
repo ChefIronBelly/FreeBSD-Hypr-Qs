@@ -13,18 +13,25 @@ Item {
     property bool widgetFill: true
     property bool widgetBorder: true
     property string activeTheme: "nord"
+    property bool _syncingExternal: false
     property alias isOpen: settingsPanel.isOpen
 
     onBarModeChanged: { adapter.barMode = barMode; stateFile.writeAdapter() }
     onBarHeightChanged: { adapter.barHeight = barHeight; stateFile.writeAdapter() }
     onBarMarginChanged: { adapter.barMargin = barMargin; stateFile.writeAdapter() }
-    onCornerRadiusChanged: { adapter.cornerRadius = cornerRadius; stateFile.writeAdapter() }
+    onCornerRadiusChanged: {
+        adapter.cornerRadius = cornerRadius
+        stateFile.writeAdapter()
+        syncSystemTheme()
+    }
     onWidgetFillChanged: { adapter.widgetFill = widgetFill; stateFile.writeAdapter() }
     onWidgetBorderChanged: { adapter.widgetBorder = widgetBorder; stateFile.writeAdapter() }
     onActiveThemeChanged: {
         adapter.activeTheme = activeTheme
         stateFile.writeAdapter()
-        syncSystemTheme()
+        if (!_syncingExternal) {
+            syncSystemTheme()
+        }
     }
 
     FileView {
@@ -57,6 +64,22 @@ Item {
         }
     }
 
+    FileView {
+        id: activeThemeWatcher
+        path: Qt.resolvedUrl("active_theme")
+        watchChanges: true
+        blockLoading: true
+        onFileChanged: reload()
+        onLoaded: {
+            const externalTheme = text().trim()
+            if (externalTheme !== "" && externalTheme !== engine.activeTheme && engine.palettes[externalTheme]) {
+                engine._syncingExternal = true
+                engine.activeTheme = externalTheme
+                engine._syncingExternal = false
+            }
+        }
+    }
+
     readonly property var palettes: ({
         nord: {
             bg: "#2E3440", surface: "#3B4252", elevated: "#434C5E", border: "#4C566A",
@@ -73,7 +96,7 @@ Item {
             fg: "#ebdbb2", bright: "#fbf1c7", muted: "#928374", accent: "#fabd2f",
             alert: "#fb4934", warn: "#fe8019"
         },
-		miami: {
+        miami: {
             bg: "#160e22", surface: "#201530", elevated: "#2e1f42", border: "#5c4573",
             fg: "#f3ebf6", bright: "#ffffff", muted: "#9d81af", accent: "#8cd4e6",
             alert: "#f195a6", warn: "#f4c487"
@@ -102,7 +125,7 @@ Item {
 
     function syncSystemTheme() {
         const scriptPath = Qt.resolvedUrl("apply-theme.sh").toString().replace(/^file:\/\//, "")
-        Quickshell.execDetached(["/bin/sh", scriptPath, activeTheme])
+        Quickshell.execDetached(["/bin/sh", scriptPath, activeTheme, cornerRadius.toString()])
     }
 
     Component.onCompleted: syncSystemTheme()

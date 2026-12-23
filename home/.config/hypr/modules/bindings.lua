@@ -35,16 +35,24 @@ function M.setup()
     hl.bind(mainMod .. " + ALT + R", hl.dsp.reload_config())
     hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
     hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-    hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+	hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
     hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
     hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(surf))
     hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(edit))
     -- Cycle themes on the fly (writes .active_theme & triggers hyprctl reload)
-    hl.bind(mainMod .. "+ SHIFT + T", hl.dsp.exec_cmd(
-        "sh -c 'cur=$(cat ~/.config/hypr/.active_theme 2>/dev/null); " ..
-        "[ \"$cur\" = \"nord\" ] && next=mocha || next=nord; " ..
-        "printf \"%s\\n\" \"$next\" > ~/.config/hypr/.active_theme && hyprctl reload'"
+    -- Cycle themes on the fly via apply-theme.sh
+  -- Cycle themes on the fly via apply-theme.sh
+    hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(
+        "sh -c 'cur=$(cat ~/.config/quickshell/active_theme 2>/dev/null || cat ~/.config/hypr/.active_theme 2>/dev/null); " ..
+        "case \"$cur\" in " ..
+        "  nord) next=tokyoNight ;; " ..
+        "  tokyoNight|tokyonight) next=gruvbox ;; " ..
+        "  gruvbox) next=miami ;; " ..
+        "  *) next=nord ;; " ..
+        "esac; " ..
+        "mkdir -p ~/.config/hypr && printf \"%s\\n\" \"$next\" > ~/.config/hypr/.active_theme; " ..
+        "$HOME/.config/quickshell/apply-theme.sh \"$next\"'"
     ))
 
     -- Move focus with mainMod + arrow keys

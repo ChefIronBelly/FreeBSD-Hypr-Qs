@@ -1,5 +1,0 @@
-SS_BG="282828"
-SS_FG="fbf1c7"
-SS_ACCENT="fabd2f"
-SS_MUTED="fe8019"
-SS_CYAN="8ec07c"

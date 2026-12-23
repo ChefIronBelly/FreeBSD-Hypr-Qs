@@ -51,7 +51,7 @@ function M.setup()
         opacity = "0.94 0.90",
         float = true,
         center = true,
-        size = { 700, 500 },
+        size = { 640, 400 },
     })
 
     hl.window_rule({
@@ -60,8 +60,16 @@ function M.setup()
         opacity = "0.94 0.90",
         float = true,
         center = true,
-        size = { 700, 500 },
+        size = { 640, 440 },
     })
+     -- Enable background blur behind Fuzzel
+    hl.layer_rule({
+        name = "fuzzel-blur",
+        match = { namespace = "launcher" },
+        blur = true,
+        ignore_alpha = 0.5,
+    })
+
 end
 
 return M

@@ -33,9 +33,11 @@ function M.setup(t)
             rounding = 8,
             blur = {
                 enabled = true,
-                size = 6,
-                passes = 2,
+                size = 8,
+                passes = 3,
                 popups = true,
+                vibrancy = 0.2,
+                vibrancy_darkness = 0.2,
             },
             shadow = {
                 enabled = true,

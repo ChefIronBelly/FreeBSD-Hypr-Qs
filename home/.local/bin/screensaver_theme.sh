@@ -1,0 +1,5 @@
+SS_BG="160e22"
+SS_FG="ffffff"
+SS_ACCENT="8cd4e6"
+SS_MUTED="9d81af"
+SS_CYAN="87d6e1"

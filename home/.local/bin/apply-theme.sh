@@ -275,3 +275,25 @@ mkdir -p "$HOME/.config/quickshell"
 TMP_THEME="$HOME/.config/quickshell/active_theme.tmp.$$"
 printf '%s\n' "$THEME" > "$TMP_THEME"
 mv -f "$TMP_THEME" "$HOME/.config/quickshell/active_theme"
+
+# 10. Write fuzzel theme.ini atomically (colors + dynamic border radius)
+RADIUS="${2:-$(sed -n 's/.*"cornerRadius"[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' "$HOME/.config/quickshell/state.json" 2>/dev/null | head -n 1)}"
+RADIUS="${RADIUS:-6}"
+
+mkdir -p "$HOME/.config/fuzzel"
+TMP_FUZZEL="$HOME/.config/fuzzel/theme.ini.tmp.$$"
+cat > "$TMP_FUZZEL" <<EOF
+[colors]
+background=${BG}cc
+text=${FG}ff
+match=${ACCENT}ff
+selection=${ELEVATED}ff
+selection-text=${BRIGHT}ff
+selection-match=${CYAN}ff
+border=${ACCENT}ff
+
+[border]
+width=2
+radius=${RADIUS}
+EOF
+mv -f "$TMP_FUZZEL" "$HOME/.config/fuzzel/theme.ini"
