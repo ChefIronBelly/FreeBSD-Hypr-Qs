@@ -69,8 +69,10 @@ alias ifup='doas dhclient re0'
 alias phup='doas dhclient ue0'
 alias route='/etc/rc.d/routing restart'
 #alias ddd='dd if="$" of=/dev/da$ bs=1M conv=sync status=progress
-sync
+alias startx='start-hypr'
+
 PS1=""
+
  case `id -u` in
  	0) PS1="${PS1}# ";;
  	*) PS1="${PS1}$ ";;
@@ -82,3 +84,5 @@ PS1=""
 #    su -c "$*"
 #}
 eval "$(starship init bash)"
+# fzf keys: Ctrl+R history, Ctrl+T file, Alt+C directory.
+command -v fzf >/dev/null && eval "$(fzf --bash)"
