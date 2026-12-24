@@ -51,7 +51,7 @@ function M.setup()
         opacity = "0.94 0.90",
         float = true,
         center = true,
-        size = { 640, 400 },
+        size = { 660, 400 },
     })
 
     hl.window_rule({
