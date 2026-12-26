@@ -15,6 +15,10 @@ function M.setup()
         hl.env(k, v)
     end
 end
-hl.env("XCURSOR_SIZE", "24")
+
+-- Set cursor theme and size via environment variables
+hl.env("HYPRCURSOR_THEME", "Nordzy-hyprcursors")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Nordzy-cursors")
+hl.env("XCURSOR_SIZE", "24")
 return M
