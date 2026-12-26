@@ -1,0 +1,77 @@
+# Omarchy-inspired minimal prompt with dynamic palettes
+add_newline = true
+command_timeout = 500
+palette = "nord" # Swap via apply-theme.sh: nord | tokyo_night | gruvbox | miami
+
+# Minimal single-line layout: directory, git branch/status, prompt symbol
+format = """\
+$directory\
+$git_branch\
+$git_status\
+$cmd_duration\
+$character"""
+
+[character]
+success_symbol = "[󰅂](bold accent)"   # Bold chevron
+error_symbol = "[󰅖](bold error)"      # Crisp X
+vimcmd_symbol = "[󰅁](bold ok)"
+
+[directory]
+style = "bold primary"
+format = "[󰉋 $path]($style)[$read_only]($read_only_style) "
+truncation_length = 2
+truncation_symbol = "…/"
+truncate_to_repo = true
+read_only = " 󰌾"
+read_only_style = "error"
+
+[git_branch]
+symbol = "󰘬 "
+style = "dim"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "accent"
+format = "([$all_status$ahead_behind]($style) )"
+ahead = "󰶣${count}"
+behind = "󰶡${count}"
+diverged = "󰹺${ahead_count}⇣${behind_count}"
+conflicted = "󰞇"
+untracked = "󰋗"
+stashed = "󰆓"
+modified = "󰏫"
+staged = "󰐕"
+deleted = "󰆴"
+
+[cmd_duration]
+min_time = 2000
+style = "dim"
+format = "[󱎫 $duration]($style) "
+
+[palettes.nord]
+primary = "#81A1C1"
+accent = "#88C0D0"
+ok = "#A3BE8C"
+error = "#BF616A"
+dim = "#4C566A"
+
+[palettes.tokyo_night]
+primary = "#7AA2F7"
+accent = "#7DCFFF"
+ok = "#9ECE6A"
+error = "#F7768E"
+dim = "#565F89"
+
+[palettes.gruvbox]
+primary = "#83A598"
+accent = "#8EC07C"
+ok = "#B8BB26"
+error = "#FB4934"
+dim = "#928374"
+
+[palettes.miami]
+primary = "#9d81af"
+accent = "#8cd4e6"
+ok = "#93d7b2"
+error = "#f195a6"
+dim = "#5c4573"

@@ -1,0 +1,10 @@
+[Added Associations]
+image/jpeg=chromium-browser.desktop;swayimg.desktop;
+image/png=chromium-browser.desktop;swayimg.desktop;
+application/x-shellscript=geany.desktop;
+application/pdf=chromium-browser.desktop;
+
+[Default Applications]
+application/x-shellscript=geany.desktop
+image/jpeg=swayimg.desktop
+image/png=swayimg.desktop
