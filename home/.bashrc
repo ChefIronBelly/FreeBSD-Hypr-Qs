@@ -68,7 +68,7 @@ alias wet='curl https://wttr.in/det'
 alias ifup='doas dhclient re0'
 alias phup='doas dhclient ue0'
 alias route='/etc/rc.d/routing restart'
-#alias ddd='dd if="$" of=/dev/da$ bs=1M conv=sync status=progress
+alias dduh='doas dd if=$ of=/dev/da$ bs=1M conv=sync status=progress'
 alias startx='start-hypr'
 
 PS1=""
