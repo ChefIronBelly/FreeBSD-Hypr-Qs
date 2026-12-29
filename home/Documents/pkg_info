@@ -5,6 +5,7 @@ adwaita-icon-theme-47.0        GNOME Symbolic Icons
 adwaita-icon-theme-legacy-46.2 Full color icon theme for legacy applications
 alsa-lib-1.2.16.1_1            ALSA compatibility library
 alsa-plugins-1.2.12_2          ALSA compatibility library plugins
+antigravity-cli-1.5.31         CLI for Google Antigravity AI platform
 aom-3.15.3_1                   AV1 reference encoder/decoder
 aquamarine-0.16.0              Very light linux rendering backend library
 arp-scan-1.10.0                ARP scanning and fingerprinting tool
@@ -17,7 +18,7 @@ bibata-cursor-theme-2.0.7      Open source, compact, and material designed curso
 binutils-2.44_2,1              GNU binary tools
 boost-libs-1.92.0              Free portable C++ libraries (without Boost.Python)
 brotli-1.2.1_2,1               Generic-purpose lossless compression algorithm
-bsdisks-0.41                   UDisks2 service implementation for FreeBSD
+bsdisks-0.42                   UDisks2 service implementation for FreeBSD
 btop-1.4.8                     Monitor of resources
 ca_root_nss-3.135              Root certificate bundle from the Mozilla Project
 cairo-1.18.6_1,3               Vector graphics library with cross-device output support
@@ -58,7 +59,7 @@ faac-3.1.1                     MPEG-2/4 AAC audio encoder/decoder suite
 faad2-2.12.0,1                 MPEG-2 and MPEG-4 AAC audio decoder (shim for FAAD3)
 fastfetch-2.73.1               Like neofetch, but much faster because written in C
 fcft-3.3.3                     Simple library for font loading and glyph rasterization
-ffmpeg-9.0.2_5,1               Realtime audio/video encoder/converter and streaming server
+ffmpeg-9.1,1                   Realtime audio/video encoder/converter and streaming server
 ffnvcodec-headers-13.0.19.0    FFmpeg version of Nvidia Codec SDK headers
 fftw3-3.3.11                   Fast C routines to compute the Discrete Fourier Transform
 fftw3-float-3.3.11             Fast Discrete Fourier Transform (Single Precision C Routines)
@@ -156,6 +157,7 @@ jq-1.8.2_1                     Lightweight and flexible command-line JSON proces
 json-glib-1.10.8               JSON (RFC 4627) interface for Glib
 jsoncpp-1.9.8_1                JSON reader and writer library for C++
 lame-4.1                       Fast MP3 encoder kit
+lazygit-0.68.0                 Simple terminal UI for git commands
 lcms2-2.20_1                   Accurate, fast, and small-footprint color management engine
 lerc-4.3.1                     C++ library for Limited Error Raster Compression
 libICE-1.1.2_1,1               Inter Client Exchange library for X11
@@ -218,7 +220,7 @@ libgit2-1.9.8                  Portable, pure C implementation of the Git core
 libglvnd-1.7.1                 GL Vendor-Neutral Dispatch library
 libgpg-error-1.62              Common error values for all GnuPG components
 libgphoto2-2.5.33_1            Universal digital camera control library
-libgsf-1.14.60_1               Structured file library from GNOME
+libgsf-1.14.62                 Structured file library from GNOME
 libgudev-237                   GObject bindings for libudev
 libgusb-0.4.9_1                GUsb is a GObject wrapper for libusb1
 libgxps-0.3.2_4                GObject based library for rendering XPS documents
@@ -244,7 +246,7 @@ libpaper-1.1.28_1              Library providing routines for paper size managem
 libpcap-1.11.1                 Ubiquitous network traffic capture library
 libpci-3.15.0                  PCI configuration space I/O made easy
 libpciaccess-0.19.1            Generic PCI access library
-libplacebo-7.387.0             Reusable library for GPU-accelerated video/image rendering
+libplacebo-7.387.0_1           Reusable library for GPU-accelerated video/image rendering
 libportal-0.11.0               GIO-styled async APIs for Flatpak
 libportal-gtk4-0.11.0          GIO-styled async APIs for Flatpak (gtk4 backend)
 libproxy-0.5.10_2              Library that provides automatic proxy configuration management
@@ -274,11 +276,13 @@ libunibreak-7.0,1              Implementation of the line and word breaking algo
 libunistring-1.5               Unicode string library
 libunwind-20250904_1           Generic stack unwinding library
 libuuid-2.42.4                 Library to generate or parse 128-bit Universally Unique IDs (UUIDs)
+libuv-1.52.1_2                 Multi-platform support library with a focus on asynchronous I/O
 libv4l-1.23.0_5                Video4Linux library
 libva-2.24.1                   VAAPI wrapper and dummy driver
 libvdpau-1.5                   VDPAU wrapper and tracing library
 libvorbis-1.3.7_3,3            Audio compression codec library
 libvpx-1.17.0_1                VP8/VP9 reference encoder/decoder
+libvterm-0.3.3_1               Implementation of a VT220/xterm/ECMA-48 terminal emulator
 libwacom-2.19.1                Adds tablet support to libinput
 libx264-0.165.3223_1           H.264/MPEG-4 AVC Video Encoding (Library)
 libxcb-1.17.0_1                The X protocol C-language Binding (XCB) library
@@ -290,14 +294,19 @@ libxslt-1.1.45_1               XML stylesheet transformation library
 libyaml-0.2.7                  YAML 1.1 parser and emitter written in C
 libyuv-0.0.1973                Library for freeswitch yuv graphics manipulation
 libzip-1.12.1_1                C library for reading, creating, and modifying ZIP archives
+linux_base-rl9-9.9             Base set of packages needed in Linux mode (Rocky Linux 9.9)
 llhttp-9.5.0                   Port of http_parser to llparse
 llvm19-19.1.7_6                LLVM and Clang
 lmdb0-0.9.38                   OpenLDAP Lightning Memory-Mapped Database (legacy)
 localsearch-3.8.2_5            collection of data extractors for Tracker/Nepomuk
+lua51-5.1.5_11                 Small, compilable scripting language providing easy access to C code
+lua51-bitop-1.0.4              Bitwise operations on numbers
+lua51-lpeg-1.1.0               PEG-based pattern-matching library for Lua
 lua53-5.3.6_2                  Powerful, efficient, lightweight, embeddable scripting language
 lua54-5.4.8_1                  Powerful, efficient, lightweight, embeddable scripting language
 lua55-5.5.1_1                  Powerful, efficient, lightweight, embeddable scripting language
 luajit-2.1.0.20260908_1        Just-In-Time Compiler for Lua
+luv-1.53.0.1                   libuv bindings for lua
 lzo2-2.10_3                    Portable speedy, lossless data compression library
 mako-1.11.0                    Lightweight Wayland notification daemon
 mc-4.8.33                      Midnight Commander, a free Norton Commander clone
@@ -313,8 +322,10 @@ mpfr-4.2.2,1                   Library for multiple-precision floating-point com
 mpg123-1.34.0                  Command-line player for MPEG Layer 1, 2, and 3 audio files
 mpv-0.42.0_2,1                 Free and open-source general-purpose video player
 mpv-mpris-1.3                  MPRIS plugin for mpv
+msgpack-c-7.0.2                Efficient binary serialization, like JSON but smaller and faster
 muparser-2.3.5                 Mathematical expressions parser library written in C++
 nautilus-47.6_2                File manager for the GNOME desktop
+neovim-0.13.0                  Next-generation Vim
 nerd-fonts-jetbrainsmono-3.5.1 JetBrainsMono Nerd Font
 nerd-fonts-symbols-3.5.1       Symbols Nerd Font
 nettle-3.10.2_1                Low-level cryptographic library
@@ -479,12 +490,13 @@ tinysparql-3.10.1              RDF triple store library with SPARQL 1.1 interfac
 tmux-3.8a                      Terminal Multiplexer
 tomlplusplus-3.4.0             TOML config parser and serializer for C++
 totem-pl-parser-3.26.7         GObject-based library to parse a host of playlist formats
+tree-sitter-0.27.3             Incremental parser generator
 uchardet-0.0.8_1               Universal charset detection library
+unibilium-2.1.4                Terminfo parsing library
 unix-selfauth-helper-1.1_1     Local self-authentication for pam_exec
 upower-1.91.5                  D-Bus daemon for simplifying power management tasks
 usbids-20261125                Database of all known IDs used in USB devices
 utf8proc-2.12.0                Clean C library for processing UTF-8 Unicode data
-vim-9.2.1491                   Improved version of the vi editor (console flavor)
 vmaf-3.2.1                     Perceptual video quality assessment based on multi-method fusion
 vte3-0.80.5                    Terminal widget with improved accessibility and I18N support
 vulkan-headers-1.4.369         Headers for the Vulkan graphics API
@@ -513,7 +525,6 @@ xmlcharent-0.3_2               XML character entities
 xorgproto-2026.1               X Window System unified protocol definitions
 xprop-1.2.8                    Property displayer for X
 xset-1.2.6                     User preference utility for X
-xxd-9.2.1491_1                 Hexdump and reverse hexdump utility from vim distribution
 xxhash-0.8.4                   Extremely fast non-cryptographic hash algorithm
 yt-dlp-2026.12.12              Command-line program for downloading videos from various platforms
 yyjson-0.13.0                  Fastest JSON library in C
