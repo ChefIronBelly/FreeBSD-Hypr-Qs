@@ -1,4 +1,227 @@
 AppStream-1.2.1                Machine-readable software metadata for desktop environments
+FreeBSD-acct-16.snap20261228103823 System resource accounting
+FreeBSD-acpi-16.snap20261228103823 Advanced Configuration and Power Interface (ACPI) utilities
+FreeBSD-apm-16.snap20261228103823 Intel / Microsoft APM BIOS utility
+FreeBSD-at-16.snap20261228030744 Scheduled and batch command utilities
+FreeBSD-atf-16.snap20261228103823 Automated Testing Framework
+FreeBSD-atf-dev-16.snap20261227003240 Automated Testing Framework (development files)
+FreeBSD-atf-lib-16.snap20261228103823 Automated Testing Framework (libraries)
+FreeBSD-audit-16.snap20261228103823 OpenBSM auditing utilities
+FreeBSD-audit-dev-16.snap20261220183027 OpenBSM auditing utilities (development files)
+FreeBSD-audit-lib-16.snap20261228030744 OpenBSM auditing utilities (libraries)
+FreeBSD-autofs-16.snap20261228030744 File system automounter
+FreeBSD-bhyve-16.snap20261228103823 bhyve virtual machine hypervisor
+FreeBSD-blocklist-16.snap20261228030744 Network blocklist daemon
+FreeBSD-blocklist-dev-16.snap20261202203824 Network blocklist daemon (development files)
+FreeBSD-blocklist-lib-16.snap20261228030744 Network blocklist daemon (libraries)
+FreeBSD-bluetooth-16.snap20261228103823 Bluetooth support
+FreeBSD-bluetooth-dev-16.snap20261228103823 Bluetooth support (development files)
+FreeBSD-bluetooth-lib-16.snap20261228103823 Bluetooth support (libraries)
+FreeBSD-bmake-16.snap20261228103823 Program maintenance utility
+FreeBSD-bootloader-16.snap20261228030744 System boot loader
+FreeBSD-bootloader-dev-16.snap20261210175712 System boot loader (development files)
+FreeBSD-bsdconfig-16.snap20261211083228 System configuration utility
+FreeBSD-bsdinstall-16.snap20261228030744 System installer
+FreeBSD-bsnmp-16.snap20261228103823 Simple and extensible SNMP daemon
+FreeBSD-bsnmp-dev-16.snap20261202203824 Simple and extensible SNMP daemon (development files)
+FreeBSD-bzip2-16.snap20261228103823 A block-sorting data compressor
+FreeBSD-bzip2-dev-16.snap20260905111122 A block-sorting data compressor (development files)
+FreeBSD-bzip2-lib-16.snap20260924131705 A block-sorting data compressor (libraries)
+FreeBSD-caroot-16.snap20261228154409 Mozilla Root Store trusted TLS certificates
+FreeBSD-ccdconfig-16.snap20261228030744 Concatenated disk driver (ccd) configuration utility
+FreeBSD-certctl-16.snap20261228103823 Tool for managing trusted and untrusted TLS certificates
+FreeBSD-clang-16.snap20261228030744 The Clang C, C++, and Objective-C compiler
+FreeBSD-clang-dev-16.snap20261227003240 The Clang C, C++, and Objective-C compiler (development files)
+FreeBSD-clibs-16.snap20261228103823 Core runtime libraries
+FreeBSD-clibs-dev-16.snap20261229031838 Core runtime libraries (development files)
+FreeBSD-clibs-lib32-16.snap20261228103823 Core runtime libraries (32-bit libraries)
+FreeBSD-console-tools-16.snap20261228103823 Video console utilities
+FreeBSD-cron-16.snap20261228030744 Command scheduling facility
+FreeBSD-csh-16.snap20261228030744 C shell with file name completion and command line editing
+FreeBSD-ctf-16.snap20261228030744 Compact C Type Format (CTF)
+FreeBSD-ctf-dev-16.snap20261113025131 Compact C Type Format (CTF) (development files)
+FreeBSD-ctf-lib-16.snap20261228030744 Compact C Type Format (CTF) (libraries)
+FreeBSD-ctl-16.snap20261228030744 CAM Target Layer / iSCSI target daemon
+FreeBSD-cxgbe-tools-16.snap20261228030744 Configuration utility for Chelsio cxbge(4) network interfaces
+FreeBSD-devd-16.snap20261228103823 Kernel event handling daemon
+FreeBSD-devmatch-16.snap20261228030744 Automatically load kernel drivers for attached hardware
+FreeBSD-devmatch-dev-16.snap20260925154633 Automatically load kernel drivers for attached hardware (development files)
+FreeBSD-dhclient-16.snap20261228030744 Dynamic Host Configuration Protocol (DHCP) client
+FreeBSD-dma-16.snap20261228030744 DragonFly Mail Agent
+FreeBSD-dtrace-16.snap20261228030744 DTrace dynamic tracing framework
+FreeBSD-dtrace-dev-16.snap20261221030131 DTrace dynamic tracing framework (development files)
+FreeBSD-dwatch-16.snap20261007150141 Watch processes as they trigger a particular DTrace probe
+FreeBSD-ee-16.snap20261228103823 Easy Editor
+FreeBSD-efi-tools-16.snap20261228103823 Utilities for the Unified Extensible Firmware Interface (UEFI)
+FreeBSD-efi-tools-dev-16.snap20261220183027 Utilities for the Unified Extensible Firmware Interface (UEFI) (development files)
+FreeBSD-examples-16.snap20261213232905 System interface examples
+FreeBSD-fd-16.snap20261228103823 Floppy disk utilities
+FreeBSD-fetch-16.snap20261228030744 Retrieve a file from a remote URL
+FreeBSD-fetch-dev-16.snap20261207235449 Retrieve a file from a remote URL (development files)
+FreeBSD-firmware-iwm-16.snap20260720180802 Firmware for iwm(4) Intel 802.11ac network interfaces
+FreeBSD-flua-16.snap20261228103823 Private Lua implementation
+FreeBSD-flua-dev-16.snap20260720180802 Private Lua implementation (development files)
+FreeBSD-ftp-16.snap20261228030744 File Transfer Protocol (FTP) client
+FreeBSD-fwget-16.snap20261202180423 Install firmware packages for the running system
+FreeBSD-games-16.snap20261228103823 Games
+FreeBSD-geom-16.snap20261228030744 GEOM configuration utilities
+FreeBSD-ggate-16.snap20261228030744 GEOM Gate client and server
+FreeBSD-googletest-16.snap20261228103823 Unit testing framework
+FreeBSD-googletest-dev-16.snap20261227003240 Unit testing framework (development files)
+FreeBSD-gssd-16.snap20261228030744 gssd(8) daemon for kernel GSS-API
+FreeBSD-hast-16.snap20261228103823 Highly Available Storage daemon
+FreeBSD-hostapd-16.snap20261228103823 IEEE Std 802.11 Access Point authentication daemon
+FreeBSD-hyperv-tools-16.snap20261228103823 Microsoft Hyper-V utilities
+FreeBSD-inetd-16.snap20261228103823 Internet super-server
+FreeBSD-ipf-16.snap20261228103823 IP Filter (ipf) packet filter management tools
+FreeBSD-ipfw-16.snap20261228030744 ipfw (IP firewall) management utilities
+FreeBSD-iscsi-16.snap20261228030744 iSCSI initiator
+FreeBSD-jail-16.snap20261228030744 Jail management tools
+FreeBSD-kerberos-16.snap20261228103823 Kerberos client
+FreeBSD-kerberos-dev-16.snap20261228103823 Kerberos client (development files)
+FreeBSD-kerberos-kdc-16.snap20261228103823 Kerberos key distribution center
+FreeBSD-kerberos-lib-16.snap20261228103823 Kerberos client (libraries)
+FreeBSD-kernel-generic-16.snap20261229102942 FreeBSD GENERIC Kernel 
+FreeBSD-kernel-man-16.snap20261225012415 Kernel manual pages
+FreeBSD-kyua-16.snap20261228030744 Testing framework for infrastructure software
+FreeBSD-lib9p-16.snap20261228131439 9P network protocol library
+FreeBSD-lib9p-dev-16.snap20261228131439 9P network protocol library (development files)
+FreeBSD-libarchive-16.snap20261228030744 Library for reading and writing streaming archives
+FreeBSD-libarchive-dev-16.snap20261220183027 Library for reading and writing streaming archives (development files)
+FreeBSD-libbegemot-16.snap20261228103823 rpoll(3) interface for event-driven I/O
+FreeBSD-libbegemot-dev-16.snap20261228103823 rpoll(3) interface for event-driven I/O (development files)
+FreeBSD-libblocksruntime-16.snap20260924131705 LLVM BlocksRuntime library
+FreeBSD-libblocksruntime-dev-16.snap20260830183016 LLVM BlocksRuntime library (development files)
+FreeBSD-libbsdstat-16.snap20260924131705 Periodic statistics library
+FreeBSD-libbsdstat-dev-16.snap20260905111122 Periodic statistics library (development files)
+FreeBSD-libcasper-16.snap20261228030744 Casper library
+FreeBSD-libcasper-dev-16.snap20260720180802 Casper library (development files)
+FreeBSD-libcompat-dev-16.snap20261202203824 Compatibility library (development files)
+FreeBSD-libcompiler_rt-dev-16.snap20261113025131 LLVM compiler_rt library (development files)
+FreeBSD-libcuse-16.snap20261228030744 Userland character device library
+FreeBSD-libcuse-dev-16.snap20261120170842 Userland character device library (development files)
+FreeBSD-libdwarf-16.snap20261228030744 DWARF access library
+FreeBSD-libdwarf-dev-16.snap20261113002531 DWARF access library (development files)
+FreeBSD-libevent1-16.snap20261228103823 Private libevent1 library
+FreeBSD-libevent1-dev-16.snap20261228103823 Private libevent1 library (development files)
+FreeBSD-libexecinfo-16.snap20261228030744 NetBSD stack backtrace library
+FreeBSD-libexecinfo-dev-16.snap20261113025131 NetBSD stack backtrace library (development files)
+FreeBSD-libipt-16.snap20261228103823 Intel(R) Processor Trace decoder library
+FreeBSD-libipt-dev-16.snap20261113025131 Intel(R) Processor Trace decoder library (development files)
+FreeBSD-libldns-16.snap20261228030744 Private LDNS library
+FreeBSD-libldns-dev-16.snap20261202203824 Private LDNS library (development files)
+FreeBSD-libmagic-16.snap20261228103823 Magic number recognition library
+FreeBSD-libmagic-dev-16.snap20261228103823 Magic number recognition library (development files)
+FreeBSD-libmilter-16.snap20261228030744 sendmail Mail Filter API library
+FreeBSD-libmilter-dev-16.snap20261207235449 sendmail Mail Filter API library (development files)
+FreeBSD-libpathconv-16.snap20261222140029 Library for handling relative and absolute pathnames
+FreeBSD-libpathconv-dev-16.snap20260904204043 Library for handling relative and absolute pathnames (development files)
+FreeBSD-librpcsec_gss-16.snap20261228030744 RPCSEC_GSS library
+FreeBSD-librpcsec_gss-dev-16.snap20261120170842 RPCSEC_GSS library (development files)
+FreeBSD-librss-16.snap20261228030744 Receive-side scaling library
+FreeBSD-librss-dev-16.snap20261202203824 Receive-side scaling library (development files)
+FreeBSD-libsqlite3-16.snap20261228103823 Private SQLite library
+FreeBSD-libsqlite3-dev-16.snap20261113025131 Private SQLite library (development files)
+FreeBSD-libthread_db-16.snap20261228030744 Library for interacting with threaded processes
+FreeBSD-libthread_db-dev-16.snap20261113025131 Library for interacting with threaded processes (development files)
+FreeBSD-libucl-16.snap20261228030744 Private Universal Configuration Library (UCL) library
+FreeBSD-libucl-dev-16.snap20261227003240 Private Universal Configuration Library (UCL) library (development files)
+FreeBSD-libvgl-16.snap20261228103823 Video Graphics Library
+FreeBSD-libvgl-dev-16.snap20261201213248 Video Graphics Library (development files)
+FreeBSD-libvmmapi-16.snap20261228030744 Front-end library for the vmm(4) virtualization driver
+FreeBSD-libvmmapi-dev-16.snap20261221163359 Front-end library for the vmm(4) virtualization driver (development files)
+FreeBSD-libyaml-16.snap20260924131705 Private YAML library
+FreeBSD-libyaml-dev-16.snap20260905111122 Private YAML library (development files)
+FreeBSD-lld-16.snap20261228030744 LLVM ELF link loader
+FreeBSD-lldb-16.snap20261228103823 LLVM debugger
+FreeBSD-local-unbound-16.snap20261228103823 NLnet Labs Unbound DNS resolver
+FreeBSD-local-unbound-dev-16.snap20261228103823 NLnet Labs Unbound DNS resolver (development files)
+FreeBSD-locales-16.snap20261218212408 Locale definitions
+FreeBSD-lp-16.snap20261228103823 Print spooler
+FreeBSD-mandoc-16.snap20261228030744 Online manual page reader
+FreeBSD-mlx-tools-16.snap20261228030744 Utility for managing Connect-X 4/5/6 Mellanox network adapters
+FreeBSD-mtree-16.snap20261228030744 Filesystem hierarchy management tool
+FreeBSD-natd-16.snap20261228103823 Userland Network Address Translation (NAT) for ipfw
+FreeBSD-natd-dev-16.snap20261214175049 Userland Network Address Translation (NAT) for ipfw (development files)
+FreeBSD-ncurses-16.snap20261228103823 ncurses terminal control library
+FreeBSD-ncurses-dev-16.snap20261201213248 ncurses terminal control library (development files)
+FreeBSD-ncurses-lib-16.snap20261228103823 ncurses terminal control library (libraries)
+FreeBSD-netmap-16.snap20261228103823 Userland netmap support
+FreeBSD-netmap-dev-16.snap20261113025131 Userland netmap support (development files)
+FreeBSD-newsyslog-16.snap20261228030744 Create and rotate system log files
+FreeBSD-nfs-16.snap20261228103823 NFS client and server utilities
+FreeBSD-ntp-16.snap20261228103823 Network Time Protocol (NTP) daemon
+FreeBSD-nuageinit-16.snap20261120170842 cloud-init configuration support
+FreeBSD-nvme-tools-16.snap20261228030744 NVMe utilities
+FreeBSD-openssl-16.snap20261228103823 OpenSSL Transport Layer Security (TLS) library
+FreeBSD-openssl-dev-16.snap20261202203824 OpenSSL Transport Layer Security (TLS) library (development files)
+FreeBSD-openssl-lib-16.snap20261228103823 OpenSSL Transport Layer Security (TLS) library (libraries)
+FreeBSD-pam-16.snap20261228103823 Modular user authentication facility
+FreeBSD-pam-dev-16.snap20261228103823 Modular user authentication facility (development files)
+FreeBSD-pam-lib-16.snap20261228030744 Modular user authentication facility (libraries)
+FreeBSD-periodic-16.snap20261113002531 Run periodic system functions
+FreeBSD-pf-16.snap20261228030744 OpenBSD packet filter
+FreeBSD-pf-dev-16.snap20261210145207 OpenBSD packet filter (development files)
+FreeBSD-pkg-bootstrap-16.snap20261228030744 pkg(7) bootstrap utility
+FreeBSD-pkgconf-16.snap20261228103823 Package compiler and linker metadata toolkit
+FreeBSD-pmc-16.snap20261228103823 Support for hardware performance counters
+FreeBSD-pmc-dev-16.snap20261227003240 Support for hardware performance counters (development files)
+FreeBSD-powerd-16.snap20261228103823 System power control utility
+FreeBSD-ppp-16.snap20261228103823 Point-to-Point Protocol (PPP) utilities
+FreeBSD-quotacheck-16.snap20261228030744 Filesystem quota consistency checker
+FreeBSD-rc-16.snap20261228103823 rc(8) subsystem
+FreeBSD-rcmds-16.snap20261228103823 BSD/SunOS remote status commands
+FreeBSD-rdma-16.snap20261228103823 Remote Direct Memory Access (RDMA) and InfiniBand utilities
+FreeBSD-rdma-dev-16.snap20261227003240 Remote Direct Memory Access (RDMA) and InfiniBand utilities (development files)
+FreeBSD-rdma-lib-16.snap20261228103823 Remote Direct Memory Access (RDMA) and InfiniBand utilities (libraries)
+FreeBSD-rescue-16.snap20261228103823 Rescue system
+FreeBSD-resolvconf-16.snap20260720180802 A framework for managing multiple DNS configurations
+FreeBSD-rip-16.snap20261228103823 RIP routing protocol
+FreeBSD-runtime-16.snap20261228103823 Core system
+FreeBSD-runtime-dev-16.snap20261228030744 Core system (development files)
+FreeBSD-sendmail-16.snap20261228103823 sendmail mail transport agent
+FreeBSD-set-base-16.snap20251008042735 Base system (metapackage)
+FreeBSD-set-devel-16.snap20260424143247 Development tools (metapackage)
+FreeBSD-set-minimal-16.snap20260327154752 Basic multi-user system (metapackage)
+FreeBSD-set-optional-16.snap20260511222513 Optional base system software (metapackage)
+FreeBSD-smart-16.snap20261228030744 SMART monitoring
+FreeBSD-smart-dbg-16.snap20261228030744 SMART monitoring (debugging symbols)
+FreeBSD-smbutils-16.snap20261228103823 SMB network filesystem utilities
+FreeBSD-smbutils-dev-16.snap20261228103823 SMB network filesystem utilities (development files)
+FreeBSD-sound-16.snap20261228103823 Audio utilities
+FreeBSD-sound-dev-16.snap20261117160953 Audio utilities (development files)
+FreeBSD-ssh-16.snap20261228030744 OpenSSH Secure Shell client and server
+FreeBSD-ssh-dev-16.snap20261227003240 OpenSSH Secure Shell client and server (development files)
+FreeBSD-syscons-data-16.snap20260720180802 syscons(4) fonts and keymaps
+FreeBSD-syslogd-16.snap20261228030744 System logging daemon
+FreeBSD-tcpd-16.snap20261228103823 TCP Wrappers access control facility
+FreeBSD-tcpd-dev-16.snap20261202203824 TCP Wrappers access control facility (development files)
+FreeBSD-telnet-16.snap20261228103823 TELNET client
+FreeBSD-toolchain-16.snap20261228103823 Utilities for program development
+FreeBSD-toolchain-dev-16.snap20261015171223 Utilities for program development (development files)
+FreeBSD-ufs-16.snap20261228103823 UFS filesystem support
+FreeBSD-ufs-dev-16.snap20261220183027 UFS filesystem support (development files)
+FreeBSD-ufs-lib-16.snap20261228030744 UFS filesystem support (libraries)
+FreeBSD-utilities-16.snap20261228230721 Non-vital programs and libraries
+FreeBSD-utilities-dev-16.snap20261228103823 Non-vital programs and libraries (development files)
+FreeBSD-vi-16.snap20261228103823 Text editor
+FreeBSD-vt-data-16.snap20260720180802 vt(4) fonts and keymaps
+FreeBSD-wpa-16.snap20261228103823 IEEE Std 802.11 WPA Supplicant
+FreeBSD-xz-16.snap20261228103823 LZMA2 data compression
+FreeBSD-xz-dev-16.snap20261205202025 LZMA2 data compression (development files)
+FreeBSD-xz-lib-16.snap20261228030744 LZMA2 data compression (libraries)
+FreeBSD-yp-16.snap20261228103823 Yellow Pages (YP) / Network Information Service (NIS)
+FreeBSD-yp-dev-16.snap20261120170842 Yellow Pages (YP) / Network Information Service (NIS) (development files)
+FreeBSD-yp-lib-16.snap20261228030744 Yellow Pages (YP) / Network Information Service (NIS) (libraries)
+FreeBSD-zfs-16.snap20261228030744 ZFS filesystem support
+FreeBSD-zfs-dev-16.snap20261220183027 ZFS filesystem support (development files)
+FreeBSD-zfs-lib-16.snap20261228103823 ZFS filesystem support (libraries)
+FreeBSD-zlib-16.snap20261228103823 DEFLATE (gzip) data compression library
+FreeBSD-zlib-dev-16.snap20261113025131 DEFLATE (gzip) data compression library (development files)
+FreeBSD-zoneinfo-16.snap20261028145349 Timezone database
+FreeBSD-zstd-16.snap20261228030744 Fast, lossless compression algorithm
+FreeBSD-zstd-dev-16.snap20261125233238 Fast, lossless compression algorithm (development files)
+FreeBSD-zstd-lib-16.snap20261228103823 Fast, lossless compression algorithm (libraries)
 Imath-3.2.3_1                  C++/Python lib of 2D/3D vector, matrix, math ops for computer graphics
 abseil-20250127.1_3            Abseil Common Libraries (C++)
 adwaita-icon-theme-47.0        GNOME Symbolic Icons
@@ -8,7 +231,6 @@ alsa-plugins-1.2.12_2          ALSA compatibility library plugins
 antigravity-cli-1.5.31         CLI for Google Antigravity AI platform
 aom-3.15.3_1                   AV1 reference encoder/decoder
 aquamarine-0.16.0              Very light linux rendering backend library
-arp-scan-1.10.0                ARP scanning and fingerprinting tool
 assimp-6.0.6_1                 Library to import various 3D model formats in a uniform manner
 at-spi2-core-2.60.4            Assistive Technology Service Provider Interface
 avahi-app-0.8_7                Service discovery on a local network
@@ -19,17 +241,11 @@ binutils-2.44_2,1              GNU binary tools
 boost-libs-1.92.0              Free portable C++ libraries (without Boost.Python)
 brotli-1.2.1_2,1               Generic-purpose lossless compression algorithm
 bsdisks-0.42                   UDisks2 service implementation for FreeBSD
-btop-1.4.8                     Monitor of resources
-ca_root_nss-3.135              Root certificate bundle from the Mozilla Project
 cairo-1.18.6_1,3               Vector graphics library with cross-device output support
 cantarell-fonts-0.311          Cantarell, a Humanist sans-serif font family
-cdk-5.0.20260119,1             Curses Development Kit for speedy development of full screen programs
 chromium-159.0.8154.112        Google web browser based on WebKit
-cliamp-2.2.0_3                 Retro terminal music player inspired by Winamp 2.x
 colord-1.4.8_2                 Manage color profiles to accurately color input/output devices
 consolekit2-2.0.0_2            Framework for defining and tracking users
-cpu-microcode-amd-20251202     AMD CPU microcode updates
-cpu-microcode-rc-1.0_2         RC script for CPU microcode updates
 cups-2.4.20_2                  Common UNIX Printing System
 curl-8.24.0                    Command line tool and library for transferring data with URLs
 cyrus-sasl-2.1.28_7            RFC 2222 SASL (Simple Authentication and Security Layer)
@@ -48,15 +264,13 @@ docbook-xml-5.0_3              DocBook XML DTD
 docbook-xsl-1.79.1_1,1         XSL DocBook stylesheets
 dotconf-1.4.1_1                Simple, powerful configuration-file parser
 double-conversion-3.4.0        Binary-decimal and decimal-binary routines for IEEE doubles
-drm-latest-kmod-6.14.1600033_1 Direct Rendering Manager (DRM) GPU drivers
+drm-612-kmod-6.12.110.1600033_4 Direct Rendering Manager (DRM) GPU drivers
 duktape-lib-2.7.0_1            Embeddable Javascript engine (shared lib)
 ebur128-0.1.11_1               Library implementing the EBU R128 loudness standard
 espeak-ng-1.52.0_2             Software speech synthesizer
 exempi-2.6.6_1                 Port of Adobe XMP SDK to work on UNIX
 exiv2-0.28.9_1,1               Exif, IPTC, and XMP metadata manipulation library and tools
 expat-2.11.0_1                 XML 1.0 parser written in C
-faac-3.1.1                     MPEG-2/4 AAC audio encoder/decoder suite
-faad2-2.12.0,1                 MPEG-2 and MPEG-4 AAC audio decoder (shim for FAAD3)
 fastfetch-2.73.1               Like neofetch, but much faster because written in C
 fcft-3.3.3                     Simple library for font loading and glyph rasterization
 ffmpeg-9.1,1                   Realtime audio/video encoder/converter and streaming server
@@ -66,7 +280,6 @@ fftw3-float-3.3.11             Fast Discrete Fourier Transform (Single Precision
 flac-1.5.0_1,1                 Free lossless audio codec
 fontconfig-2.18.4,1            XML-based font configuration API for X Windows
 foot-1.29.0                    Fast, lightweight and minimalistic Wayland terminal emulator
-freecolor-0.9.3_1              Displays free memory as a bargraph
 freetype2-2.14.3_1             Free and portable TrueType font rendering engine
 fribidi-1.0.18_1               Free Implementation of the Unicode Bidirectional Algorithm
 fusefs-libs3-3.18.3_1          FUSE library version 3 for filesystems implemented in userspace
@@ -133,7 +346,6 @@ highway-1.4.0                  Performance-portable, length-agnostic SIMD with r
 hwdata-0.414,1                 Database of IDs used in PCI, PNP and USB devices
 hyprcursor-0.1.14              Hyprland cursor format, library and utilities
 hyprgraphics-0.8.0             Hyprland graphics / resource utilities
-hypridle-0.1.8                 Hyprland's idle daemon
 hyprland-0.57.2_2              Dynamic tiling Wayland compositor that doesn't sacrifice on its looks
 hyprland-guiutils-0.2.2_3      Hyprland GUI utilities
 hyprlang-0.6.8_3               Official implementation library for the hypr config language
@@ -152,12 +364,13 @@ jackit-1.9.22_4                Low latency audio server
 jansson-2.15.1_2               C library for encoding, decoding, and manipulating JSON data
 jasper-4.2.9_1                 Implementation of the codec specified in the JPEG-2000 standard
 jbigkit-2.1_3                  Lossless compression for bi-level images such as scanned pages, faxes
+jetbrains-mono-2.304,1         Free and open source typeface for developers
 jpeg-turbo-3.2.2               SIMD-accelerated JPEG codec which replaces libjpeg
 jq-1.8.2_1                     Lightweight and flexible command-line JSON processor
 json-glib-1.10.8               JSON (RFC 4627) interface for Glib
 jsoncpp-1.9.8_1                JSON reader and writer library for C++
+kf6-kwindowsystem-6.33.0       Access to the windowing system
 lame-4.1                       Fast MP3 encoder kit
-lazygit-0.68.0                 Simple terminal UI for git commands
 lcms2-2.20_1                   Accurate, fast, and small-footprint color management engine
 lerc-4.3.1                     C++ library for Limited Error Raster Compression
 libICE-1.1.2_1,1               Inter Client Exchange library for X11
@@ -188,7 +401,6 @@ libadwaita-1.8.5.1             Building blocks for modern adaptive GNOME applica
 libarchive-3.8.11_1,1          Library to create and read several streaming archive formats
 libass-0.17.5_1                Portable ASS/SSA subtitle renderer
 libassuan-3.0.2                IPC library used by GnuPG and gpgme
-libavif-1.4.2_1                Library for encoding and decoding .avif files
 libb2-0.98.1_1                 C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp
 libbluray-1.5.1_1,1            Blu-Ray discs playback library for media players
 libcanberra-0.30_12            Implementation of the Freedesktop sound theme spec
@@ -233,8 +445,8 @@ libiptcdata-1.0.4_2            Library for manipulating IPTC metadata stored in 
 libjxl-0.13.0_1                JPEG XL reference encoder/decoder
 libksba-1.9.2                  Library to make X.509 certificates
 libltdl-2.6.2                  System independent dlopen wrapper
+liblxqt-2.5.1_1                Shared library for LXQt applications
 liblz4-1.11.1_1,1              LZ4 compression library, lossless and very fast
-libmad-0.16.5_1                MPEG audio decoder library
 libmtdev-1.1.7                 Multitouch Protocol Translation Library
 libmtp-1.1.23_1                Media Transfer Protocol (MTP) library
 libnfs-5.0.2_1                 Client library for accessing NFS shares over a network
@@ -243,7 +455,6 @@ libnotify-0.8.9                Library for desktop notifications
 libogg-1.3.6,4                 Ogg bitstream library
 libosinfo-1.12.0_3             Library for managing OS information for virtualization
 libpaper-1.1.28_1              Library providing routines for paper size management
-libpcap-1.11.1                 Ubiquitous network traffic capture library
 libpci-3.15.0                  PCI configuration space I/O made easy
 libpciaccess-0.19.1            Generic PCI access library
 libplacebo-7.387.0_1           Reusable library for GPU-accelerated video/image rendering
@@ -251,24 +462,21 @@ libportal-0.11.0               GIO-styled async APIs for Flatpak
 libportal-gtk4-0.11.0          GIO-styled async APIs for Flatpak (gtk4 backend)
 libproxy-0.5.10_2              Library that provides automatic proxy configuration management
 libpsl-0.23.3                  C library to handle the Public Suffix List
-libraw-0.22.3_1                Library for manipulating raw images
+libqt6xdg-4.5.0_1              Qt6 implementation of freedesktop.org xdg specs
 librsvg2-rust-2.63.4_2         Library for parsing and rendering SVG vector-graphic files
 libsamplerate-0.2.2_2          Secret Rabbit Code: a Sample Rate Converter for audio
 libsecret-0.21.7_2             Library to access the secret service API
-libsixel-1.8.7.r2_1,1          Encoder/decoder library for DEC SIXEL graphics
 libsndfile-1.2.2.20251216_1    Reading and writing files containing sampled sound (like WAV or AIFF)
 libsoup-2.74.3_2               SOAP (Simple Object Access Protocol) implementation in C
 libsoup3-3.7.3_1               HTTP client/server library for GNOME
 libsoxr-0.1.3_3                High quality, one-dimensional sample-rate conversion library
 libssh2-1.11.1_2,3             Library implementing the SSH2 protocol
-libstatgrab-0.92.2             Provides a useful interface to system statistics
 libsunacl-1.0.1_1              Wrapper providing SunOS NFSv4 ACL API
 libsysinfo-0.0.3_3             GNU libc's sysinfo port for FreeBSD
 libtasn1-4.21.0_1              ASN.1 structure parser library
 libtextstyle-1.0               Text styling library
 libthai-0.1.30                 Thai language support library
 libtheora-1.2.0_1              Theora video codec for the Ogg multimedia streaming system
-libtre-0.8.0_4                 Lightweight fully POSIX compliant regexp matching library
 libudev-devd-0.7.0             libudev-compatible interface for devd
 libudfread-1.2.0_1             UDF reader for media players
 libudisks-2.11.0_1             Library to manipulate storage devices, from udisks
@@ -276,13 +484,11 @@ libunibreak-7.0,1              Implementation of the line and word breaking algo
 libunistring-1.5               Unicode string library
 libunwind-20250904_1           Generic stack unwinding library
 libuuid-2.42.4                 Library to generate or parse 128-bit Universally Unique IDs (UUIDs)
-libuv-1.52.1_2                 Multi-platform support library with a focus on asynchronous I/O
 libv4l-1.23.0_5                Video4Linux library
 libva-2.24.1                   VAAPI wrapper and dummy driver
 libvdpau-1.5                   VDPAU wrapper and tracing library
 libvorbis-1.3.7_3,3            Audio compression codec library
 libvpx-1.17.0_1                VP8/VP9 reference encoder/decoder
-libvterm-0.3.3_1               Implementation of a VT220/xterm/ECMA-48 terminal emulator
 libwacom-2.19.1                Adds tablet support to libinput
 libx264-0.165.3223_1           H.264/MPEG-4 AVC Video Encoding (Library)
 libxcb-1.17.0_1                The X protocol C-language Binding (XCB) library
@@ -292,29 +498,23 @@ libxmlb-0.3.27                 Library to help create and query binary XML blobs
 libxshmfence-1.3.3             Shared memory 'SyncFence' synchronization primitive
 libxslt-1.1.45_1               XML stylesheet transformation library
 libyaml-0.2.7                  YAML 1.1 parser and emitter written in C
-libyuv-0.0.1973                Library for freeswitch yuv graphics manipulation
 libzip-1.12.1_1                C library for reading, creating, and modifying ZIP archives
 linux_base-rl9-9.9             Base set of packages needed in Linux mode (Rocky Linux 9.9)
 llhttp-9.5.0                   Port of http_parser to llparse
 llvm19-19.1.7_6                LLVM and Clang
 lmdb0-0.9.38                   OpenLDAP Lightning Memory-Mapped Database (legacy)
 localsearch-3.8.2_5            collection of data extractors for Tracker/Nepomuk
-lua51-5.1.5_11                 Small, compilable scripting language providing easy access to C code
-lua51-bitop-1.0.4              Bitwise operations on numbers
-lua51-lpeg-1.1.0               PEG-based pattern-matching library for Lua
 lua53-5.3.6_2                  Powerful, efficient, lightweight, embeddable scripting language
 lua54-5.4.8_1                  Powerful, efficient, lightweight, embeddable scripting language
 lua55-5.5.1_1                  Powerful, efficient, lightweight, embeddable scripting language
 luajit-2.1.0.20260908_1        Just-In-Time Compiler for Lua
-luv-1.53.0.1                   libuv bindings for lua
+lxqt-policykit-2.5.0_2         PolicyKit authentication agent
 lzo2-2.10_3                    Portable speedy, lossless data compression library
-mako-1.11.0                    Lightweight Wayland notification daemon
 mc-4.8.33                      Midnight Commander, a free Norton Commander clone
 mesa-dri-26.2.2_2              OpenGL hardware acceleration drivers for DRI2+
 mesa-libs-26.2.2_2             OpenGL libraries that support GLX and EGL clients
 meson-1.12.1,1                 High performance build system
 minizip-1.4_1                  Zip library and programs from Zlib distribution
-minizip-ng-4.2.2_1             Fork of the popular minizip found in the zlib distribution
 mkfontscale-1.2.4              Creates an index of scalable font files for X
 mpc-1.4.1                      Library of complex numbers with arbitrarily high precision
 mpdecimal-4.0.1                C/C++ arbitrary precision decimal floating point libraries
@@ -322,15 +522,11 @@ mpfr-4.2.2,1                   Library for multiple-precision floating-point com
 mpg123-1.34.0                  Command-line player for MPEG Layer 1, 2, and 3 audio files
 mpv-0.42.0_2,1                 Free and open-source general-purpose video player
 mpv-mpris-1.3                  MPRIS plugin for mpv
-msgpack-c-7.0.2                Efficient binary serialization, like JSON but smaller and faster
 muparser-2.3.5                 Mathematical expressions parser library written in C++
 nautilus-47.6_2                File manager for the GNOME desktop
-neovim-0.13.0                  Next-generation Vim
-nerd-fonts-jetbrainsmono-3.5.1 JetBrainsMono Nerd Font
 nerd-fonts-symbols-3.5.1       Symbols Nerd Font
 nettle-3.10.2_1                Low-level cryptographic library
 ninja-1.13.2,4                 Small build system closest in spirit to Make
-nmap-7.992_1                   Port scanning utility for large networks
 noto-basic-2.0_4               Google Noto Fonts family (Basic)
 noto-sans-2.015                Google Noto Sans
 noto-sans-mono-2.015           Google Noto Sans Mono
@@ -373,6 +569,7 @@ p5-Mozilla-CA-20261204         Perl extension for Mozilla CA cert bundle in PEM 
 p5-Net-SSLeay-1.94             Perl5 interface to SSL
 p5-TimeDate-2.40,1             Perl5 module containing a better/faster date parser for absolute dates
 p5-URI-5.40                    Perl5 interface to Uniform Resource Identifier (URI) references
+pamixer-1.6_4                  Pulseaudio command line mixer
 pango-1.59.0                   Open-source framework for the layout and rendering of i18n text
 pcaudiolib-1.3                 Portable C audio library
 pciids-20261220                Database of all known IDs used in PCI devices
@@ -418,7 +615,6 @@ py312-mutagen-1.48.1           Python-based audio metadata tag reader and writer
 py312-numpy-2.4.6_2,1          Fundamental package for array computing in Python
 py312-outcome-1.3.0_2          Capture the outcome of Python function calls
 py312-packaging-26.4           Core utilities for Python packages
-py312-pip-23.3.2_5             Tool for installing and managing Python packages
 py312-pycairo-1.29.2           Python bindings for Cairo
 py312-pycparser-3.12           C parser in Python
 py312-pycryptodomex-3.24.1_1   Cryptographic library for Python
@@ -444,7 +640,6 @@ py312-urllib3-2.8.0_1,1        HTTP library with thread-safe connection pooling,
 py312-websockets-17.4_1        Implementation of the WebSocket Protocol (RFC 6455 and 7692)
 py312-yt-dlp-ejs-0.9.0         JavaScript challenge solver for yt-dlp
 pygobject-common-3.58.1        Common files for Python bindings for GObject Introspection
-python3-3_4                    Meta-port for the Python interpreter 3.x
 python312-3.12.16_1            Interpreted object-oriented programming language
 qt6-5compat-6.12.1             Qt 6 module that contains unsupported Qt 5 APIs
 qt6-base-6.12.1                Qt base (core, gui, widgets, network,...)
@@ -471,7 +666,6 @@ sndio-1.11.0                   Small audio and MIDI framework from the OpenBSD p
 snowballstemmer-3.2.1          Snowball stemmer library for C
 source-code-pro-ttf-2.042      Set of fonts by Adobe designed for coders
 speech-dispatcher-0.12.1_1     Common interface to speech synthesis
-speedtest-1.3.0                Internet connection measurement for developers
 speex-1.2.1_2,1                Audio compression format designed for speech
 speexdsp-1.2.1                 Audio compression format designed for speech
 spirv-llvm-translator-llvm19-19.1.25 Bi-directional translation between SPIR-V and LLVM IR
@@ -479,20 +673,15 @@ spirv-tools-2026.5             Tools for processing SPIR-V intermediate shader l
 sqlite3-3.55.0,1               SQL database engine in a C library
 srt-1.5.7_1                    Secure Reliable Transport (SRT) Protocol
 starship-1.28.1                Cross-shell prompt for astronauts
-streamripper-1.64.6_10         Splits SHOUTcast stream into tracks
 svt-av1-4.3.1                  Scalable AV1 encoder
-swayimg-5.7_1                  Image viewer for Sway/Wayland
 talloc-2.4.1_1                 Hierarchical pool based memory allocator
 tdb-1.4.9_1,1                  Trivial Database
 tevent-0.15.0_2                Talloc based event loop library
 tiff-4.7.2_1                   Tools and library routines for working with TIFF images
 tinysparql-3.10.1              RDF triple store library with SPARQL 1.1 interface
-tmux-3.8a                      Terminal Multiplexer
 tomlplusplus-3.4.0             TOML config parser and serializer for C++
 totem-pl-parser-3.26.7         GObject-based library to parse a host of playlist formats
-tree-sitter-0.27.3             Incremental parser generator
 uchardet-0.0.8_1               Universal charset detection library
-unibilium-2.1.4                Terminfo parsing library
 unix-selfauth-helper-1.1_1     Local self-authentication for pam_exec
 upower-1.91.5                  D-Bus daemon for simplifying power management tasks
 usbids-20261125                Database of all known IDs used in USB devices
@@ -505,7 +694,7 @@ wayland-1.26.0_1               Core Wayland window system code and protocol
 wayland-protocols-1.50         Wayland protocols
 webp-1.6.0                     Google WebP image format conversion tool
 webrtc-audio-processing-1.3_1  AudioProcessing module from WebRTC project
-wf-recorder-0.6.0_1            Screen recorder for wlroots-based compositors
+wireplumber-0.5.19             Session and policy manager for PipeWire
 wl-clipboard-2.3.0             Command-line copy/paste utilities for Wayland
 x265-4.3_1                     H.265/High Efficiency Video Coding (HEVC) format
 xcb-util-0.4.1,1               Module with libxcb/libX11 extension/replacement libraries
@@ -529,5 +718,4 @@ xxhash-0.8.4                   Extremely fast non-cryptographic hash algorithm
 yt-dlp-2026.12.12              Command-line program for downloading videos from various platforms
 yyjson-0.13.0                  Fastest JSON library in C
 zip-3.0_7                      Create/update ZIP files compatible with PKZIP
-zlib-ng-2.3.3                  Fork of the zlib data compression library
 zstd-1.6.0_1                   Fast real-time compression algorithm
