@@ -127,9 +127,7 @@ OSC_SEQ=$(printf '\033]10;#%s\007\033]11;#%s\007\033]12;#%s\007\033]17;#%s\007\0
     "$SURFACE" "$ALERT" "$GREEN" "$WARN" "$MUTED" "$MAGENTA" "$ACCENT" "$FG" \
     "$BORDER" "$ALERT" "$GREEN" "$WARN" "$MUTED" "$MAGENTA" "$CYAN" "$BRIGHT")
 
-for tty in /dev/pts/[0-9]*; do
-    [ -w "$tty" ] && printf '%s' "$OSC_SEQ" > "$tty" 2>/dev/null
-done
+for tty in /dev/pts/[0-9]*; do [ -c "$tty" ] && [ -w "$tty" ] && ( printf '%s' "$OSC_SEQ" >"$tty" ) 2>/dev/null; done
 
 # 4. Write mako config atomically (preserving custom layout & OSD overrides) & reload
 mkdir -p "$HOME/.config/mako"
@@ -297,3 +295,20 @@ width=2
 radius=${RADIUS}
 EOF
 mv -f "$TMP_FUZZEL" "$HOME/.config/fuzzel/theme.ini"
+
+STARSHIP_FILE="${STARSHIP_CONFIG:-$HOME/.config/starship.toml}"
+case "$THEME" in
+  nord|tokyo_night|gruvbox|miami)
+    STARSHIP_PALETTE="$THEME"
+    ;;
+  tokyoNight|tokyonight)
+    STARSHIP_PALETTE="tokyo_night"
+    ;;
+  *)
+    STARSHIP_PALETTE="nord"
+    ;;
+esac
+
+if [ -f "$STARSHIP_FILE" ]; then
+  sed -i '' -E "s|^palette = \"[^\"]*\"|palette = \"${STARSHIP_PALETTE}\"|" "$STARSHIP_FILE"
+fi
