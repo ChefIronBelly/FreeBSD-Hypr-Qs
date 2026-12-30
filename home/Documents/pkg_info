@@ -22,7 +22,7 @@ FreeBSD-bootloader-16.snap20261228030744 System boot loader
 FreeBSD-bootloader-dev-16.snap20261210175712 System boot loader (development files)
 FreeBSD-bsdconfig-16.snap20261211083228 System configuration utility
 FreeBSD-bsdinstall-16.snap20261228030744 System installer
-FreeBSD-bsnmp-16.snap20261228103823 Simple and extensible SNMP daemon
+FreeBSD-bsnmp-16.snap20261229205231 Simple and extensible SNMP daemon
 FreeBSD-bsnmp-dev-16.snap20261202203824 Simple and extensible SNMP daemon (development files)
 FreeBSD-bzip2-16.snap20261228103823 A block-sorting data compressor
 FreeBSD-bzip2-dev-16.snap20260905111122 A block-sorting data compressor (development files)
@@ -32,9 +32,9 @@ FreeBSD-ccdconfig-16.snap20261228030744 Concatenated disk driver (ccd) configura
 FreeBSD-certctl-16.snap20261228103823 Tool for managing trusted and untrusted TLS certificates
 FreeBSD-clang-16.snap20261228030744 The Clang C, C++, and Objective-C compiler
 FreeBSD-clang-dev-16.snap20261227003240 The Clang C, C++, and Objective-C compiler (development files)
-FreeBSD-clibs-16.snap20261228103823 Core runtime libraries
-FreeBSD-clibs-dev-16.snap20261229031838 Core runtime libraries (development files)
-FreeBSD-clibs-lib32-16.snap20261228103823 Core runtime libraries (32-bit libraries)
+FreeBSD-clibs-16.snap20261229224203 Core runtime libraries
+FreeBSD-clibs-dev-16.snap20261229224203 Core runtime libraries (development files)
+FreeBSD-clibs-lib32-16.snap20261229224203 Core runtime libraries (32-bit libraries)
 FreeBSD-console-tools-16.snap20261228103823 Video console utilities
 FreeBSD-cron-16.snap20261228030744 Command scheduling facility
 FreeBSD-csh-16.snap20261228030744 C shell with file name completion and command line editing
@@ -46,7 +46,7 @@ FreeBSD-cxgbe-tools-16.snap20261228030744 Configuration utility for Chelsio cxbg
 FreeBSD-devd-16.snap20261228103823 Kernel event handling daemon
 FreeBSD-devmatch-16.snap20261228030744 Automatically load kernel drivers for attached hardware
 FreeBSD-devmatch-dev-16.snap20260925154633 Automatically load kernel drivers for attached hardware (development files)
-FreeBSD-dhclient-16.snap20261228030744 Dynamic Host Configuration Protocol (DHCP) client
+FreeBSD-dhclient-16.snap20261229205231 Dynamic Host Configuration Protocol (DHCP) client
 FreeBSD-dma-16.snap20261228030744 DragonFly Mail Agent
 FreeBSD-dtrace-16.snap20261228030744 DTrace dynamic tracing framework
 FreeBSD-dtrace-dev-16.snap20261221030131 DTrace dynamic tracing framework (development files)
@@ -81,8 +81,8 @@ FreeBSD-kerberos-16.snap20261228103823 Kerberos client
 FreeBSD-kerberos-dev-16.snap20261228103823 Kerberos client (development files)
 FreeBSD-kerberos-kdc-16.snap20261228103823 Kerberos key distribution center
 FreeBSD-kerberos-lib-16.snap20261228103823 Kerberos client (libraries)
-FreeBSD-kernel-generic-16.snap20261229102942 FreeBSD GENERIC Kernel 
-FreeBSD-kernel-man-16.snap20261225012415 Kernel manual pages
+FreeBSD-kernel-generic-16.snap20261229224203 FreeBSD GENERIC Kernel 
+FreeBSD-kernel-man-16.snap20261229155026 Kernel manual pages
 FreeBSD-kyua-16.snap20261228030744 Testing framework for infrastructure software
 FreeBSD-lib9p-16.snap20261228131439 9P network protocol library
 FreeBSD-lib9p-dev-16.snap20261228131439 9P network protocol library (development files)
@@ -149,7 +149,7 @@ FreeBSD-ncurses-lib-16.snap20261228103823 ncurses terminal control library (libr
 FreeBSD-netmap-16.snap20261228103823 Userland netmap support
 FreeBSD-netmap-dev-16.snap20261113025131 Userland netmap support (development files)
 FreeBSD-newsyslog-16.snap20261228030744 Create and rotate system log files
-FreeBSD-nfs-16.snap20261228103823 NFS client and server utilities
+FreeBSD-nfs-16.snap20261229134827 NFS client and server utilities
 FreeBSD-ntp-16.snap20261228103823 Network Time Protocol (NTP) daemon
 FreeBSD-nuageinit-16.snap20261120170842 cloud-init configuration support
 FreeBSD-nvme-tools-16.snap20261228030744 NVMe utilities
@@ -160,7 +160,7 @@ FreeBSD-pam-16.snap20261228103823 Modular user authentication facility
 FreeBSD-pam-dev-16.snap20261228103823 Modular user authentication facility (development files)
 FreeBSD-pam-lib-16.snap20261228030744 Modular user authentication facility (libraries)
 FreeBSD-periodic-16.snap20261113002531 Run periodic system functions
-FreeBSD-pf-16.snap20261228030744 OpenBSD packet filter
+FreeBSD-pf-16.snap20261229205231 OpenBSD packet filter
 FreeBSD-pf-dev-16.snap20261210145207 OpenBSD packet filter (development files)
 FreeBSD-pkg-bootstrap-16.snap20261228030744 pkg(7) bootstrap utility
 FreeBSD-pkgconf-16.snap20261228103823 Package compiler and linker metadata toolkit
@@ -174,10 +174,10 @@ FreeBSD-rcmds-16.snap20261228103823 BSD/SunOS remote status commands
 FreeBSD-rdma-16.snap20261228103823 Remote Direct Memory Access (RDMA) and InfiniBand utilities
 FreeBSD-rdma-dev-16.snap20261227003240 Remote Direct Memory Access (RDMA) and InfiniBand utilities (development files)
 FreeBSD-rdma-lib-16.snap20261228103823 Remote Direct Memory Access (RDMA) and InfiniBand utilities (libraries)
-FreeBSD-rescue-16.snap20261228103823 Rescue system
+FreeBSD-rescue-16.snap20261229134827 Rescue system
 FreeBSD-resolvconf-16.snap20260720180802 A framework for managing multiple DNS configurations
 FreeBSD-rip-16.snap20261228103823 RIP routing protocol
-FreeBSD-runtime-16.snap20261228103823 Core system
+FreeBSD-runtime-16.snap20261229205231 Core system
 FreeBSD-runtime-dev-16.snap20261228030744 Core system (development files)
 FreeBSD-sendmail-16.snap20261228103823 sendmail mail transport agent
 FreeBSD-set-base-16.snap20251008042735 Base system (metapackage)
@@ -190,7 +190,7 @@ FreeBSD-smbutils-16.snap20261228103823 SMB network filesystem utilities
 FreeBSD-smbutils-dev-16.snap20261228103823 SMB network filesystem utilities (development files)
 FreeBSD-sound-16.snap20261228103823 Audio utilities
 FreeBSD-sound-dev-16.snap20261117160953 Audio utilities (development files)
-FreeBSD-ssh-16.snap20261228030744 OpenSSH Secure Shell client and server
+FreeBSD-ssh-16.snap20261229205231 OpenSSH Secure Shell client and server
 FreeBSD-ssh-dev-16.snap20261227003240 OpenSSH Secure Shell client and server (development files)
 FreeBSD-syscons-data-16.snap20260720180802 syscons(4) fonts and keymaps
 FreeBSD-syslogd-16.snap20261228030744 System logging daemon
@@ -202,7 +202,7 @@ FreeBSD-toolchain-dev-16.snap20261015171223 Utilities for program development (d
 FreeBSD-ufs-16.snap20261228103823 UFS filesystem support
 FreeBSD-ufs-dev-16.snap20261220183027 UFS filesystem support (development files)
 FreeBSD-ufs-lib-16.snap20261228030744 UFS filesystem support (libraries)
-FreeBSD-utilities-16.snap20261228230721 Non-vital programs and libraries
+FreeBSD-utilities-16.snap20261229205231 Non-vital programs and libraries
 FreeBSD-utilities-dev-16.snap20261228103823 Non-vital programs and libraries (development files)
 FreeBSD-vi-16.snap20261228103823 Text editor
 FreeBSD-vt-data-16.snap20260720180802 vt(4) fonts and keymaps
@@ -241,6 +241,7 @@ binutils-2.44_2,1              GNU binary tools
 boost-libs-1.92.0              Free portable C++ libraries (without Boost.Python)
 brotli-1.2.1_2,1               Generic-purpose lossless compression algorithm
 bsdisks-0.42                   UDisks2 service implementation for FreeBSD
+btop-1.4.8                     Monitor of resources
 cairo-1.18.6_1,3               Vector graphics library with cross-device output support
 cantarell-fonts-0.311          Cantarell, a Humanist sans-serif font family
 chromium-159.0.8154.112        Google web browser based on WebKit
@@ -524,6 +525,7 @@ mpv-0.42.0_2,1                 Free and open-source general-purpose video player
 mpv-mpris-1.3                  MPRIS plugin for mpv
 muparser-2.3.5                 Mathematical expressions parser library written in C++
 nautilus-47.6_2                File manager for the GNOME desktop
+nerd-fonts-jetbrainsmono-3.5.1 JetBrainsMono Nerd Font
 nerd-fonts-symbols-3.5.1       Symbols Nerd Font
 nettle-3.10.2_1                Low-level cryptographic library
 ninja-1.13.2,4                 Small build system closest in spirit to Make

@@ -296,19 +296,28 @@ radius=${RADIUS}
 EOF
 mv -f "$TMP_FUZZEL" "$HOME/.config/fuzzel/theme.ini"
 
-STARSHIP_FILE="${STARSHIP_CONFIG:-$HOME/.config/starship.toml}"
+# 11. Switch Starship palette atomically
 case "$THEME" in
-  nord|tokyo_night|gruvbox|miami)
-    STARSHIP_PALETTE="$THEME"
-    ;;
-  tokyoNight|tokyonight)
-    STARSHIP_PALETTE="tokyo_night"
-    ;;
-  *)
-    STARSHIP_PALETTE="nord"
-    ;;
+    miami)                 STARSHIP_PALETTE="miami" ;;
+    tokyoNight|tokyonight) STARSHIP_PALETTE="tokyo_night" ;;
+    gruvbox)               STARSHIP_PALETTE="gruvbox" ;;
+    *)                     STARSHIP_PALETTE="nord" ;;
 esac
 
-if [ -f "$STARSHIP_FILE" ]; then
-  sed -i '' -E "s|^palette = \"[^\"]*\"|palette = \"${STARSHIP_PALETTE}\"|" "$STARSHIP_FILE"
+STARSHIP_FILE="${STARSHIP_CONFIG:-$HOME/.config/starship.toml}"
+if [ -n "$STARSHIP_PALETTE" ] && [ -f "$STARSHIP_FILE" ] && \
+   grep -q "^\[palettes\.${STARSHIP_PALETTE}\]" "$STARSHIP_FILE"; then
+    TMP_STARSHIP="${STARSHIP_FILE}.tmp.$$"
+    awk -v pal="$STARSHIP_PALETTE" '
+        BEGIN { seen = 0 }
+        !seen && $0 ~ /^[[:space:]]*palette[[:space:]]*=/ {
+            q = (index($0, "\x27") > 0 && index($0, "\"") == 0) ? "\x27" : "\""
+            comment = ""
+            if (match($0, /#.*/)) comment = " " substr($0, RSTART)
+            print "palette = " q pal q comment
+            seen = 1
+            next
+        }
+        { print }
+    ' "$STARSHIP_FILE" > "$TMP_STARSHIP" && mv -f "$TMP_STARSHIP" "$STARSHIP_FILE"
 fi
